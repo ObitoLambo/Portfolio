@@ -85,7 +85,7 @@
           </div>
         </div>
         <div style="position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;border:1px solid #23262c;">
-          <image-slot id="avatar" shape="rect" placeholder="Drop a portrait" src="uploads/pasted-1785481032371-0.png" style="width:100%;height:100%;object-fit:cover;"></image-slot>
+          <image-slot id="avatar" shape="rect" placeholder="Drop a portrait" src="uploads/448671819_3765662747038098_3268441820098857679_n.jpg" style="width:100%;height:100%;object-fit:cover;"></image-slot>
         </div>
       </div>
     </section>
@@ -115,7 +115,7 @@
             <div style="display:flex;justify-content:space-between;gap:16px;align-items:center;">
               <div style="display:flex;align-items:center;gap:14px;min-width:0;">
                 <div style="width:46px;height:46px;flex:none;border:1px solid #262a31;border-radius:10px;background:#0f1114;overflow:hidden;">
-                  <image-slot id="{{ ed.logoId }}" shape="rect" placeholder="{{ ed.logoPlaceholder }}" style="width:100%;height:100%;object-fit:contain;border-radius:0;"></image-slot>
+                  <image-slot id="{{ ed.logoId }}" shape="rect" placeholder="{{ ed.logoPlaceholder }}" src="{{ ed.logoSrc }}" style="width:100%;height:100%;object-fit:contain;border-radius:0;"></image-slot>
                 </div>
                 <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;color:#6f737b;line-height:1.4;">{{ ed.institution }}</div>
               </div>
@@ -175,8 +175,8 @@
       <p class="kick">03 — Featured Project</p>
       <h2 class="h2" style="margin-bottom:38px;">{{ featuredProject.title }}</h2>
       <div style="border-radius:18px;overflow:hidden;border:1px solid #23262c;background:#14161a;">
-        <div style="width:100%;aspect-ratio:21/9;">
-          <image-slot id="{{ featuredProject.imgId }}" shape="rect" placeholder="{{ featuredProject.imgPlaceholder }}" src="{{ featuredProject.imgSrc }}" style="width:100%;height:100%;object-fit:cover;border-radius:0;"></image-slot>
+        <div style="width:100%;aspect-ratio:16/9;background:#0f1114;display:grid;place-items:center;">
+          <image-slot id="{{ featuredProject.imgId }}" shape="rect" placeholder="{{ featuredProject.imgPlaceholder }}" src="{{ featuredProject.imgSrc }}" style="width:100%;height:100%;object-fit:contain;border-radius:0;"></image-slot>
         </div>
         <div class="featGrid" style="display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,52px);padding:clamp(28px,4vw,44px);">
           <div style="display:grid;gap:22px;align-content:start;">
@@ -351,7 +351,7 @@ class Component extends DCLogic {
       institution: 'ECAM LaSalle, Phnom Penh', program: 'Robotics and Automation Engineering Degree', period: 'Graduating 2026',
       bullets: ['Exchange program participation.', 'Thesis: a vision-based delta robot pick-and-place system.'],
       tags: ['ROS 2', 'Kinematics'],
-      logoId: 'logo-ecam', logoPlaceholder: 'ECAM logo',
+      logoId: 'logo-ecam', logoPlaceholder: 'ECAM logo', logoSrc: 'uploads/download.png',
     },
     {
       institution: 'Institute of Technology of Cambodia', program: 'Telecommunication and Network Engineering', period: '2020 – 2023',
@@ -360,7 +360,7 @@ class Component extends DCLogic {
         'Short courses: MATLAB/Simulink, KiCAD, SolidWorks (DC Lab).',
       ],
       tags: ['MATLAB/Simulink', 'SolidWorks'],
-      logoId: 'logo-itc', logoPlaceholder: 'ITC logo',
+      logoId: 'logo-itc', logoPlaceholder: 'ITC logo', logoSrc: 'uploads/itc_logo.png',
     },
   ];
 
@@ -473,7 +473,7 @@ class Component extends DCLogic {
         kicker: 'ECAM LaSalle · Thesis, Early 2026', title: 'Vision-Based Delta Robot Pick-and-Place System (ROS 2)',
         desc: 'A vision-guided Delta parallel robot: forward/inverse kinematics, ROS 2 motor control over CAN bus, and camera-based object detection with a RealSense D455 on Jetson Orin Nano.',
         tags: ['ROS 2', 'CAN Bus', 'RealSense D455', 'Jetson Orin Nano'],
-        imgId: 'proj-delta', imgPlaceholder: 'Drop a Delta robot photo', imgSrc: 'uploads/IMG_4950.JPG', imgFit: 'cover',
+        imgId: 'proj-delta-gif', imgPlaceholder: 'Drop a Delta robot photo', imgSrc: 'uploads/0701.gif', imgFit: 'cover',
         mediaLinks: [
           { label: 'Read Thesis', open: this.openMedia('thesis') },
           { label: 'Defense Slides', open: this.openMedia('slides') },
