@@ -11,7 +11,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <script src="./image-slot.js"></script>
   <style>
     html { scroll-behavior: smooth; }
     body { margin: 0; background: #0d0e10; color: #f4f4f5; font-family: 'Barlow', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -36,7 +35,6 @@
     .b2:hover { border-color:#f0a930; background:rgba(240,169,48,0.07); transform:translateY(-2px); color:#f4f4f5; }
     .h2 { font-family:'Space Grotesk',sans-serif; font-weight:600; letter-spacing:-0.025em; line-height:1.04; font-size:clamp(30px,3.6vw,46px); margin:0; }
     .kick { font-family:'Space Grotesk',sans-serif; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:#f0a930; margin:0 0 14px; }
-    image-slot { border-radius: 12px; overflow: hidden; }
     @media (max-width: 860px) {
       .navwrap { display: none !important; }
       .heroGrid { grid-template-columns: 1fr !important; }
@@ -85,7 +83,7 @@
           </div>
         </div>
         <div style="position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;border:1px solid #23262c;">
-          <image-slot id="avatar" shape="rect" placeholder="Drop a portrait" src="uploads/448671819_3765662747038098_3268441820098857679_n.jpg" style="width:100%;height:100%;object-fit:cover;"></image-slot>
+          <img src="uploads/448671819_3765662747038098_3268441820098857679_n.jpg" alt="UY Monyrotanak Sambath" style="width:100%;height:100%;object-fit:cover;display:block;"/>
         </div>
       </div>
     </section>
@@ -110,12 +108,36 @@
       <p class="kick">01 — Education</p>
       <h2 class="h2" style="font-size:clamp(34px,4.6vw,60px);margin-bottom:40px;">Education</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:22px;">
-        <sc-for list="{{ education }}" as="ed" hint-placeholder-count="2">
+        <sc-for list="{{ eduEcam }}" as="ed" hint-placeholder-count="1">
           <article class="crd" style="padding:30px;display:grid;gap:15px;align-content:start;">
             <div style="display:flex;justify-content:space-between;gap:16px;align-items:center;">
               <div style="display:flex;align-items:center;gap:14px;min-width:0;">
                 <div style="width:46px;height:46px;flex:none;border:1px solid #262a31;border-radius:10px;background:#0f1114;overflow:hidden;">
-                  <image-slot id="{{ ed.logoId }}" shape="rect" placeholder="{{ ed.logoPlaceholder }}" src="{{ ed.logoSrc }}" style="width:100%;height:100%;object-fit:contain;border-radius:0;"></image-slot>
+                  <img src="uploads/download.png" alt="ECAM LaSalle" style="width:100%;height:100%;object-fit:contain;display:block;"/>
+                </div>
+                <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;color:#6f737b;line-height:1.4;">{{ ed.institution }}</div>
+              </div>
+              <div style="font-size:13px;color:#f0a930;flex:none;">{{ ed.period }}</div>
+            </div>
+            <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:23px;line-height:1.2;letter-spacing:-0.025em;margin:0;">{{ ed.program }}</h3>
+            <ul style="margin:2px 0 0;padding-left:19px;display:grid;gap:7px;font-size:15px;line-height:1.6;color:#a9acb4;">
+              <sc-for list="{{ ed.bullets }}" as="b" hint-placeholder-count="3">
+                <li>{{ b }}</li>
+              </sc-for>
+            </ul>
+            <div style="display:flex;flex-wrap:wrap;gap:7px;">
+              <sc-for list="{{ ed.tags }}" as="t" hint-placeholder-count="2">
+                <span class="chip">{{ t }}</span>
+              </sc-for>
+            </div>
+          </article>
+        </sc-for>
+        <sc-for list="{{ eduItc }}" as="ed" hint-placeholder-count="1">
+          <article class="crd" style="padding:30px;display:grid;gap:15px;align-content:start;">
+            <div style="display:flex;justify-content:space-between;gap:16px;align-items:center;">
+              <div style="display:flex;align-items:center;gap:14px;min-width:0;">
+                <div style="width:46px;height:46px;flex:none;border:1px solid #262a31;border-radius:10px;background:#0f1114;overflow:hidden;">
+                  <img src="uploads/itc_logo.png" alt="Institute of Technology of Cambodia" style="width:100%;height:100%;object-fit:contain;display:block;"/>
                 </div>
                 <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;color:#6f737b;line-height:1.4;">{{ ed.institution }}</div>
               </div>
@@ -175,8 +197,8 @@
       <p class="kick">03 — Featured Project</p>
       <h2 class="h2" style="margin-bottom:38px;">{{ featuredProject.title }}</h2>
       <div style="border-radius:18px;overflow:hidden;border:1px solid #23262c;background:#14161a;">
-        <div style="width:100%;aspect-ratio:16/9;background:#0f1114;display:grid;place-items:center;">
-          <image-slot id="{{ featuredProject.imgId }}" shape="rect" placeholder="{{ featuredProject.imgPlaceholder }}" src="{{ featuredProject.imgSrc }}" style="width:100%;height:100%;object-fit:contain;border-radius:0;"></image-slot>
+        <div style="width:100%;aspect-ratio:16/9;background:#0f1114;display:block;overflow:hidden;min-height:0;">
+          <img src="uploads/0701.gif" alt="Vision-Based Delta Robot Pick-and-Place System (ROS 2)" style="width:100%;height:100%;object-fit:contain;display:block;"/>
         </div>
         <div class="featGrid" style="display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,52px);padding:clamp(28px,4vw,44px);">
           <div style="display:grid;gap:22px;align-content:start;">
@@ -201,10 +223,34 @@
       <p class="kick">04 — Other Projects</p>
       <h2 class="h2" style="margin-bottom:38px;">Selected work</h2>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;">
-        <sc-for list="{{ otherProjects }}" as="p" hint-placeholder-count="2">
+        <sc-for list="{{ projPcb }}" as="p" hint-placeholder-count="1">
           <article class="crd" style="overflow:hidden;display:grid;grid-template-rows:auto 1fr;">
             <div style="width:100%;height:210px;background:#0f1114;">
-              <image-slot id="{{ p.imgId }}" shape="rect" placeholder="{{ p.imgPlaceholder }}" src="{{ p.imgSrc }}" style="width:100%;height:100%;object-fit:{{ p.imgFit }};border-radius:0;"></image-slot>
+              <img src="uploads/closeLook.jpg" alt="Multi-Layer PCB Design for Drones" style="width:100%;height:100%;object-fit:contain;display:block;"/>
+            </div>
+            <div style="padding:26px;display:grid;gap:15px;align-content:start;">
+              <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;color:#6f737b;">{{ p.kicker }}</div>
+              <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:21px;line-height:1.2;letter-spacing:-0.02em;margin:0;">{{ p.title }}</h3>
+              <p style="font-size:15px;line-height:1.65;color:#9a9da5;margin:0;text-wrap:pretty;">{{ p.desc }}</p>
+              <div style="display:flex;flex-wrap:wrap;gap:7px;">
+                <sc-for list="{{ p.tags }}" as="t" hint-placeholder-count="3">
+                  <span class="chip">{{ t }}</span>
+                </sc-for>
+              </div>
+              <sc-if value="{{ p.hasMedia }}" hint-placeholder-val="{{ true }}">
+                <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
+                  <sc-for list="{{ p.mediaLinks }}" as="m" hint-placeholder-count="2">
+                    <button type="button" class="b2" style="padding:9px 16px;font-size:13px;" onClick="{{ m.open }}">{{ m.label }}</button>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </article>
+        </sc-for>
+        <sc-for list="{{ projRobocon }}" as="p" hint-placeholder-count="1">
+          <article class="crd" style="overflow:hidden;display:grid;grid-template-rows:auto 1fr;">
+            <div style="width:100%;height:210px;background:#0f1114;">
+              <img src="uploads/photo_2024-07-03_16-52-05.jpg" alt="Competition Robot — Robocon Cambodia" style="width:100%;height:100%;object-fit:cover;display:block;"/>
             </div>
             <div style="padding:26px;display:grid;gap:15px;align-content:start;">
               <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;color:#6f737b;">{{ p.kicker }}</div>
@@ -505,8 +551,12 @@ class Component extends DCLogic {
     return {
       experiences: this.experiences,
       education: this.education,
+      eduEcam: [this.education[0]],
+      eduItc: [this.education[1]],
       featuredProject: allProjects[0],
       otherProjects,
+      projPcb: [otherProjects[0]],
+      projRobocon: [otherProjects[1]],
       media: this.media.map(m => ({ ...m, actionLabel: m.embeddable ? 'View' : 'Download', open: this.openMedia(m.id) })),
       hasSelectedMedia: !!selectedRaw,
       selectedMedia: selectedRaw ? { ...selectedRaw, notEmbeddable: !selectedRaw.embeddable } : {},
