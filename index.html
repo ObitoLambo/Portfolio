@@ -112,9 +112,14 @@
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:22px;">
         <sc-for list="{{ education }}" as="ed" hint-placeholder-count="2">
           <article class="crd" style="padding:30px;display:grid;gap:15px;align-content:start;">
-            <div style="display:flex;justify-content:space-between;gap:14px;align-items:baseline;flex-wrap:wrap;">
-              <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;color:#6f737b;">{{ ed.institution }}</div>
-              <div style="font-size:13px;color:#f0a930;">{{ ed.period }}</div>
+            <div style="display:flex;justify-content:space-between;gap:16px;align-items:center;">
+              <div style="display:flex;align-items:center;gap:14px;min-width:0;">
+                <div style="width:46px;height:46px;flex:none;border:1px solid #262a31;border-radius:10px;background:#0f1114;overflow:hidden;">
+                  <image-slot id="{{ ed.logoId }}" shape="rect" placeholder="{{ ed.logoPlaceholder }}" style="width:100%;height:100%;object-fit:contain;border-radius:0;"></image-slot>
+                </div>
+                <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;color:#6f737b;line-height:1.4;">{{ ed.institution }}</div>
+              </div>
+              <div style="font-size:13px;color:#f0a930;flex:none;">{{ ed.period }}</div>
             </div>
             <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:23px;line-height:1.2;letter-spacing:-0.025em;margin:0;">{{ ed.program }}</h3>
             <ul style="margin:2px 0 0;padding-left:19px;display:grid;gap:7px;font-size:15px;line-height:1.6;color:#a9acb4;">
@@ -126,9 +131,6 @@
               <sc-for list="{{ ed.tags }}" as="t" hint-placeholder-count="2">
                 <span class="chip">{{ t }}</span>
               </sc-for>
-            </div>
-            <div style="margin-top:6px;">
-              <button type="button" class="b2" style="padding:9px 16px;font-size:13px;" onClick="{{ ed.openLinkedMedia }}">{{ ed.mediaLabel }}</button>
             </div>
           </article>
         </sc-for>
@@ -349,7 +351,7 @@ class Component extends DCLogic {
       institution: 'ECAM LaSalle, Phnom Penh', program: 'Robotics and Automation Engineering Degree', period: 'Graduating 2026',
       bullets: ['Exchange program participation.', 'Thesis: a vision-based delta robot pick-and-place system.'],
       tags: ['ROS 2', 'Kinematics'],
-      mediaId: 'thesis', mediaLabel: 'View Thesis',
+      logoId: 'logo-ecam', logoPlaceholder: 'ECAM logo',
     },
     {
       institution: 'Institute of Technology of Cambodia', program: 'Telecommunication and Network Engineering', period: '2020 – 2023',
@@ -358,7 +360,7 @@ class Component extends DCLogic {
         'Short courses: MATLAB/Simulink, KiCAD, SolidWorks (DC Lab).',
       ],
       tags: ['MATLAB/Simulink', 'SolidWorks'],
-      mediaId: 'certificates', mediaLabel: 'View Certificates',
+      logoId: 'logo-itc', logoPlaceholder: 'ITC logo',
     },
   ];
 
@@ -502,7 +504,7 @@ class Component extends DCLogic {
 
     return {
       experiences: this.experiences,
-      education: this.education.map(ed => ({ ...ed, openLinkedMedia: this.openMedia(ed.mediaId) })),
+      education: this.education,
       featuredProject: allProjects[0],
       otherProjects,
       media: this.media.map(m => ({ ...m, actionLabel: m.embeddable ? 'View' : 'Download', open: this.openMedia(m.id) })),
