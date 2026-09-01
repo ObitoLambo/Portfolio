@@ -1,13 +1,14 @@
 # UY Monyrotanak Sambath — Portfolio
 
-Robotics and Automation Engineer. Live site: https://obitolambo.github.io/Portfolio/
+Robotics & Automation Engineering portfolio. Live site: https://obitolambo.github.io/Portfolio/
 
 ## Contents
 
-- `index.html` — the portfolio (About Me, Education, Experience, Projects, Media, Contact)
+- `index.html` — the portfolio (About, Experience, Education, Projects, Media, Contact)
 - `support.js`, `image-slot.js` — runtime scripts
-- `uploads/` — resume, thesis, defense slides, R&D report and presentation, certificates, photos
+- `_ds/` — Industry design system (stylesheet + tokens)
+- `uploads/` — resume, thesis, reports, slides, certificates, photos
 
 ## Publishing
 
-GitHub Pages, `main` branch, `/ (root)` folder.
+Hosted with GitHub Pages from the `main` branch, root folder.
