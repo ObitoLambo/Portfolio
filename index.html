@@ -10,7 +10,7 @@
 <helmet>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Barlow:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
   <style>
     html { scroll-behavior: smooth; }
     body { margin: 0; background: #0d0e10; color: #f4f4f5; font-family: 'Barlow', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -35,6 +35,124 @@
     .b2:hover { border-color:#f0a930; background:rgba(240,169,48,0.07); transform:translateY(-2px); color:#f4f4f5; }
     .h2 { font-family:'Space Grotesk',sans-serif; font-weight:600; letter-spacing:-0.025em; line-height:1.04; font-size:clamp(30px,3.6vw,46px); margin:0; }
     .kick { font-family:'Space Grotesk',sans-serif; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:#f0a930; margin:0 0 14px; }
+    /* --- dynamic layer --- */
+    #amb2 { position:fixed; pointer-events:none; z-index:0; width:46vw; height:46vw; max-width:640px; max-height:640px; border-radius:50%;
+      background:radial-gradient(circle, rgba(89,128,166,0.13), transparent 66%); filter:blur(16px); opacity:0;
+      transition:transform 1.3s cubic-bezier(0.16,0.84,0.3,1), opacity 0.9s; }
+    #radar { position:fixed; top:-22vw; right:-16vw; width:64vw; height:64vw; max-width:900px; max-height:900px; pointer-events:none; z-index:0;
+      border-radius:50%; background:conic-gradient(from 0deg, rgba(240,169,48,0.09), transparent 22%, transparent 100%);
+      mask-image:radial-gradient(circle, transparent 38%, #000 44%, #000 68%, transparent 74%);
+      animation:spin 26s linear infinite; }
+    @keyframes spin { to { transform:rotate(360deg); } }
+    #floor { position:fixed; left:-30%; right:-30%; bottom:0; height:34vh; pointer-events:none; z-index:0; overflow:hidden;
+      perspective:220px; perspective-origin:50% 0%; mask-image:linear-gradient(180deg, transparent, #000 55%, transparent); }
+    #floor::before { content:''; position:absolute; inset:-60% -0% -60% 0; transform:rotateX(72deg);
+      background-image:linear-gradient(rgba(240,169,48,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(89,128,166,0.13) 1px, transparent 1px);
+      background-size:70px 70px; animation:approach 5.5s linear infinite; }
+    @keyframes approach { to { background-position:0 70px, 70px 0; } }
+    #vig { position:fixed; inset:0; pointer-events:none; z-index:0;
+      background:radial-gradient(ellipse 120% 80% at 50% 40%, transparent 40%, rgba(9,10,12,0.72) 100%); }
+    #bgfx { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+    #bgfx svg { position:absolute; inset:0; width:100%; height:100%; }
+    .trace { fill:none; stroke:#f0a930; stroke-width:1; stroke-opacity:0.16; stroke-dasharray:10 190; animation:flow 14s linear infinite; }
+    .trace.t2 { animation-duration:19s; animation-delay:-4s; stroke-opacity:0.12; }
+    .trace.t3 { animation-duration:24s; animation-delay:-9s; stroke-opacity:0.1; }
+    .trace.t4 { animation-duration:17s; animation-delay:-2s; stroke-opacity:0.13; }
+    @keyframes flow { to { stroke-dashoffset:-200; } }
+    .pad { fill:#f0a930; fill-opacity:0.2; animation:blip 5.5s ease-in-out infinite; }
+    .pad.p2 { animation-delay:-1.4s; }
+    .pad.p3 { animation-delay:-2.8s; }
+    .pad.p4 { animation-delay:-4.1s; }
+    @keyframes blip { 0%,100% { fill-opacity:0.1; r:3; } 50% { fill-opacity:0.34; r:4.4; } }
+    #sweep { position:absolute; left:0; right:0; height:280px; top:-280px;
+      background:linear-gradient(180deg, transparent, rgba(240,169,48,0.045), transparent);
+      animation:sweep 11s cubic-bezier(0.6,0.05,0.4,0.95) infinite; }
+    @keyframes sweep { 0% { top:-280px; } 100% { top:100%; } }
+    #grid { position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0.5;
+      background-image:linear-gradient(rgba(240,169,48,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(240,169,48,0.045) 1px, transparent 1px);
+      background-size:52px 52px; mask-image:radial-gradient(ellipse at 50% 0%, #000 0%, transparent 78%); animation:drift 34s linear infinite; }
+    @keyframes drift { to { background-position:52px 52px, 52px 52px; } }
+    #hdr { transition:padding 0.35s cubic-bezier(0.16,0.84,0.3,1), background 0.35s, box-shadow 0.35s; }
+    #hdr.sm { background:rgba(13,14,16,0.94); box-shadow:0 10px 30px rgba(0,0,0,0.4); }
+    #hdr.sm .hdrIn { padding-top:10px; padding-bottom:10px; }
+    .hdrIn { transition:padding 0.35s cubic-bezier(0.16,0.84,0.3,1); }
+    .kick { display:flex; align-items:center; gap:16px; }
+    .kick::after { content:''; height:1px; flex:1; background:linear-gradient(90deg, rgba(240,169,48,0.55), transparent); transform:scaleX(0); transform-origin:left; transition:transform 1.2s cubic-bezier(0.16,0.84,0.3,1) 0.15s; }
+    .rv.on .kick::after, .stg.on .kick::after { transform:scaleX(1); }
+    .crd { background-color:#14161a; background-image:radial-gradient(340px circle at var(--mx,-300px) var(--my,-300px), rgba(240,169,48,0.085), transparent 66%); }
+    .crd:hover svg[stroke="#5c6068"] { stroke:#f0a930; }
+    .crd svg { transition:stroke 0.3s; }
+    .tline { position:relative; }
+    .tline::after { content:''; position:absolute; left:0; top:0; width:100%; height:var(--fill,0%); background:linear-gradient(180deg,#f0a930,rgba(240,169,48,0.25)); transition:height 0.25s linear; }
+    .tdot.lit { transform:scale(1.25); }
+    .ticks { position:absolute; inset:12px; pointer-events:none; }
+    .ticks i { position:absolute; width:13px; height:13px; border:1px solid rgba(240,169,48,0.55); }
+    .ticks i:nth-child(1) { top:0; left:0; border-right:0; border-bottom:0; }
+    .ticks i:nth-child(2) { top:0; right:0; border-left:0; border-bottom:0; }
+    .ticks i:nth-child(3) { bottom:0; left:0; border-right:0; border-top:0; }
+    .ticks i:nth-child(4) { bottom:0; right:0; border-left:0; border-top:0; }
+
+    #prog { position:fixed; top:0; left:0; height:2px; width:0; background:linear-gradient(90deg,#f0a930,#ffc061); z-index:60; transition:width 0.12s linear; }
+    .amb { position:fixed; pointer-events:none; z-index:0; width:52vw; height:52vw; max-width:760px; max-height:760px; border-radius:50%; background:radial-gradient(circle,rgba(240,169,48,0.11),transparent 66%); filter:blur(14px); transition:transform 1.1s cubic-bezier(0.16,0.84,0.3,1), opacity 0.8s; opacity:0; }
+    .crd { position:relative; }
+    html.canmotion .h2 { clip-path:inset(0 0 108% 0); transition:clip-path 0.95s cubic-bezier(0.16,0.84,0.3,1) 0.1s; }
+    html.canmotion .rv.on .h2, html.canmotion .stg.on .h2 { clip-path:inset(0 0 -14% 0); }
+    html.canmotion .nm { background:linear-gradient(100deg,#f4f4f5 34%,#ffd88a 50%,#f4f4f5 66%); background-size:260% 100%; background-position:120% 0;
+      -webkit-background-clip:text; background-clip:text; color:transparent; animation:sheen 9s ease-in-out infinite 1.2s; }
+    @keyframes sheen { 0% { background-position:120% 0; } 55%,100% { background-position:-40% 0; } }
+    #featImg { animation:kb 24s ease-in-out infinite alternate; }
+    @keyframes kb { from { transform:scale(1); } to { transform:scale(1.05); } }
+    main section { position:relative; }
+    main section[data-n]::after { content:attr(data-n); position:absolute; z-index:-1; right:-6px; top:clamp(34px,5vw,74px);
+      font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(96px,13vw,196px); line-height:0.8; letter-spacing:-0.05em;
+      color:transparent; -webkit-text-stroke:1px rgba(240,169,48,0.085); pointer-events:none; }
+    main section[data-n]::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; opacity:0.55;
+      background:repeating-linear-gradient(90deg, rgba(240,169,48,0.26) 0 9px, transparent 9px 22px); animation:dashRun 7s linear infinite; }
+    @keyframes dashRun { to { background-position:22px 0; } }
+    .crd::after { content:''; position:absolute; top:11px; right:11px; width:11px; height:11px;
+      border-top:1px solid rgba(240,169,48,0.55); border-right:1px solid rgba(240,169,48,0.55);
+      opacity:0; transform:translate(-5px,5px); transition:opacity 0.3s, transform 0.35s cubic-bezier(0.16,0.84,0.3,1); pointer-events:none; }
+    .crd:hover::after { opacity:1; transform:none; }
+    .navlink.act::before { content:''; position:absolute; left:50%; bottom:-6px; width:4px; height:4px; border-radius:50%;
+      background:#f0a930; animation:dotIn 0.4s cubic-bezier(0.16,0.84,0.3,1) forwards; }
+    @keyframes dotIn { from { opacity:0; transform:translateX(-50%) translateY(-5px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
+    .pv { position:relative; width:100%; height:168px; overflow:hidden; border-radius:9px; border:1px solid #262a31; background:#f4f4f5; }
+    .pv img { transition:transform 0.7s cubic-bezier(0.16,0.84,0.3,1); }
+    .crd:hover .pv img { transform:scale(1.05); }
+    .pvNone { display:grid; place-items:center; width:100%; height:168px; border-radius:9px; border:1px solid #262a31;
+      background:repeating-linear-gradient(135deg, #14161a 0 11px, #171a1f 11px 22px); }
+    .crd { transform-style:preserve-3d; }
+    .crd:hover { transform:translateY(-6px) perspective(1100px) rotateX(var(--ty,0deg)) rotateY(var(--tx,0deg)); border-color:#3c4046; box-shadow:0 22px 54px rgba(0,0,0,0.55), 0 0 0 1px rgba(240,169,48,0.09); }
+    .crd img { transition:transform 0.75s cubic-bezier(0.16,0.84,0.3,1); }
+    .crd:hover img { transform:scale(1.045); }
+    .chip { transition:border-color 0.25s, color 0.25s, background 0.25s, transform 0.25s; }
+    .chip:hover { border-color:rgba(240,169,48,0.5); color:#f0a930; transform:translateY(-2px); }
+    .b1, .b2 { position:relative; overflow:hidden; }
+    .b1::after, .b2::after { content:''; position:absolute; inset:0; background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,0.22) 50%,transparent 62%); transform:translateX(-120%); transition:transform 0.6s cubic-bezier(0.3,0.7,0.3,1); }
+    .b1:hover::after, .b2:hover::after { transform:translateX(120%); }
+    .navlink { position:relative; }
+    #heroPhoto { transition:transform 0.9s cubic-bezier(0.16,0.84,0.3,1); }
+    .tdot { transition:transform 0.5s cubic-bezier(0.16,0.84,0.3,1), box-shadow 0.5s; }
+    .rv.on .tdot { animation:pulse 2.8s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { box-shadow:0 0 0 4px rgba(240,169,48,0.14); } 50% { box-shadow:0 0 0 7px rgba(240,169,48,0.05); } }
+    html.canmotion .stg > * { opacity:0; }
+    html.canmotion .stg.on > * { animation:rise 0.7s cubic-bezier(0.16,0.84,0.3,1) forwards; }
+    html.canmotion .stg.on > *:nth-child(2) { animation-delay:0.09s; }
+    html.canmotion .stg.on > *:nth-child(3) { animation-delay:0.18s; }
+    html.canmotion .stg.on > *:nth-child(4) { animation-delay:0.27s; }
+    html.canmotion .stg.on > *:nth-child(5) { animation-delay:0.36s; }
+    html.canmotion .stg.on > *:nth-child(6) { animation-delay:0.45s; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior:auto; }
+      html.canmotion .rv, html.canmotion .stg > * { opacity:1 !important; animation:none !important; }
+      .amb, #amb2, #grid, #bgfx, #radar, #floor { display:none; }
+      .kick::after { transform:scaleX(1) !important; transition:none !important; }
+      html.canmotion .h2 { clip-path:none !important; }
+      html.canmotion .nm { background:none; color:#f4f4f5; animation:none; }
+      #featImg { animation:none; }
+      main section[data-n]::before { animation:none; }
+      .rv.on .tdot { animation:none; }
+    }
     @media (max-width: 860px) {
       .navwrap { display: none !important; }
       .heroGrid { grid-template-columns: 1fr !important; }
@@ -45,10 +163,35 @@
   </style>
 </helmet>
 
-<div style="min-height:100vh;">
+<div style="min-height:100vh;position:relative;">
 
-  <header style="position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(13,14,16,0.82);border-bottom:1px solid #1c1f24;">
-    <div style="max-width:1180px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
+  <div id="prog"></div>
+  <div class="amb" id="amb"></div>
+  <div id="amb2"></div>
+  <div id="radar"></div>
+  <div id="floor"></div>
+  <div id="grid"></div>
+  <div id="bgfx">
+    <div id="sweep"></div>
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path class="trace" d="M-40 140 H320 l60 60 H700 l70 -70 H1180 l60 60 H1480"></path>
+      <path class="trace t2" d="M-40 380 H180 l80 -80 H620 l60 60 H980 l90 90 H1480"></path>
+      <path class="trace t3" d="M-40 620 H420 l70 70 H820 l60 -60 H1240 l80 80 H1480"></path>
+      <path class="trace t4" d="M180 940 V680 l70 -70 V320 l80 -80 V-40"></path>
+      <path class="trace t2" d="M1120 940 V700 l-70 -70 V300 l70 -70 V-40"></path>
+      <circle class="pad" cx="320" cy="140" r="3"></circle>
+      <circle class="pad p2" cx="700" cy="200" r="3"></circle>
+      <circle class="pad p3" cx="1180" cy="130" r="3"></circle>
+      <circle class="pad p4" cx="620" cy="300" r="3"></circle>
+      <circle class="pad p2" cx="980" cy="360" r="3"></circle>
+      <circle class="pad p3" cx="420" cy="620" r="3"></circle>
+      <circle class="pad" cx="820" cy="690" r="3"></circle>
+      <circle class="pad p4" cx="1240" cy="630" r="3"></circle>
+    </svg>
+  </div>
+
+  <header id="hdr" style="position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(13,14,16,0.82);border-bottom:1px solid #1c1f24;">
+    <div class="hdrIn" style="max-width:1180px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
       <a href="#top" style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;letter-spacing:0.02em;color:#f4f4f5;">UY Monyrotanak Sambath</a>
       <nav class="navwrap" style="display:flex;gap:26px;align-items:center;">
         <a href="#about" class="navlink" data-nav="about">About</a>
@@ -58,23 +201,25 @@
         <a href="#media" class="navlink" data-nav="media">Media</a>
         <a href="#contact" class="navlink" data-nav="contact">Contact</a>
       </nav>
-      <a href="uploads/resume.pdf" download="" class="b1" style="padding:9px 16px;font-size:13px;">Resume</a>
+      <a href="assets/docs/resume.pdf" download="" class="b1" style="padding:9px 16px;font-size:13px;">Resume</a>
     </div>
   </header>
 
-  <main id="top" style="max-width:1180px;margin:0 auto;padding:0 32px 120px;">
+  <div id="vig"></div>
+
+  <main id="top" style="max-width:1180px;margin:0 auto;padding:0 32px 120px;position:relative;z-index:1;">
 
     <section data-screen-label="Hero" style="padding:clamp(56px,9vw,120px) 0 0;">
       <div class="heroGrid" style="display:grid;grid-template-columns:1.25fr 0.75fr;gap:clamp(32px,5vw,72px);align-items:center;">
-        <div class="rv on" style="display:grid;gap:26px;">
+        <div class="rv on stg on" style="display:grid;gap:26px;">
           <div>
             <p class="kick">Robotics and Automation Engineer</p>
-            <h1 style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(44px,6.4vw,84px);line-height:0.95;letter-spacing:-0.04em;margin:0;">UY Monyrotanak<br/>Sambath</h1>
+            <h1 class="nm" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(44px,6.4vw,84px);line-height:0.95;letter-spacing:-0.04em;margin:0;">UY Monyrotanak<br>Sambath</h1>
           </div>
           <p style="font-size:19px;line-height:1.6;color:#a9acb4;max-width:52ch;margin:0;text-wrap:pretty;">Robotics and Automation Engineering student at ECAM LaSalle, Phnom Penh, graduating 2026.</p>
           <div style="display:flex;gap:12px;flex-wrap:wrap;">
             <a href="#work" class="b1">View Projects</a>
-            <a href="uploads/resume.pdf" download="" class="b2">Download Resume</a>
+            <a href="assets/docs/resume.pdf" download="" class="b2">Download Resume</a>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <span class="chip">Khmer — Native</span>
@@ -82,8 +227,8 @@
             <span class="chip">French — Beginner</span>
           </div>
         </div>
-        <div style="position:relative;aspect-ratio:4/5;border-radius:16px;overflow:hidden;border:1px solid #23262c;">
-          <img src="uploads/448671819_3765662747038098_3268441820098857679_n.jpg" alt="UY Monyrotanak Sambath" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+        <div style="position:relative;border-radius:16px;overflow:hidden;border:1px solid #23262c;">
+          <img id="heroPhoto" src="assets/img/portrait.jpg" alt="UY Monyrotanak Sambath" style="width:100%;height:auto;object-fit:contain;display:block;"/>
         </div>
       </div>
     </section>
@@ -94,7 +239,7 @@
         <div class="aboutGrid" style="display:grid;grid-template-columns:minmax(150px,0.24fr) 1fr;gap:clamp(28px,5vw,72px);align-items:start;">
           <div style="display:grid;gap:14px;align-content:start;">
             <div style="width:34px;height:3px;background:#f0a930;"></div>
-            <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(24px,2.4vw,32px);line-height:1.08;letter-spacing:-0.025em;color:#f4f4f5;margin:0;">About<br/>Me</h2>
+            <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(24px,2.4vw,32px);line-height:1.08;letter-spacing:-0.025em;color:#f4f4f5;margin:0;">About<br>Me</h2>
           </div>
           <div>
         <p style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(22px,2.1vw,28px);line-height:1.42;letter-spacing:-0.015em;color:#f4f4f5;margin:0 0 20px;text-wrap:pretty;">I am a robotics engineer at heart, happiest with a soldering iron in one hand and a terminal open in the other.</p>
@@ -104,16 +249,16 @@
       </div>
     </section>
 
-    <section class="rv" id="education" data-screen-label="Education" style="padding:clamp(56px,8vw,104px) 0 0;scroll-margin-top:90px;">
+    <section class="rv" id="education" data-screen-label="Education" data-n="01" style="padding:clamp(56px,8vw,104px) 0 0;scroll-margin-top:90px;">
       <p class="kick">01 — Education</p>
       <h2 class="h2" style="font-size:clamp(34px,4.6vw,60px);margin-bottom:40px;">Education</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:22px;">
+      <div class="stg" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:22px;">
         <sc-for list="{{ eduEcam }}" as="ed" hint-placeholder-count="1">
           <article class="crd" style="padding:30px;display:grid;gap:15px;align-content:start;">
             <div style="display:flex;justify-content:space-between;gap:16px;align-items:center;">
               <div style="display:flex;align-items:center;gap:14px;min-width:0;">
-                <div style="width:46px;height:46px;flex:none;border:1px solid #262a31;border-radius:10px;background:#0f1114;overflow:hidden;">
-                  <img src="uploads/download.png" alt="ECAM LaSalle" style="width:100%;height:100%;object-fit:contain;display:block;"/>
+                <div style="width:46px;height:46px;flex:none;border:1px solid #2b2f36;border-radius:10px;background:#f4f4f5;overflow:hidden;padding:5px;">
+                  <img src="assets/logo/ecam-lasalle.png" alt="ECAM LaSalle" style="width:100%;height:100%;object-fit:contain;display:block;">
                 </div>
                 <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;color:#6f737b;line-height:1.4;">{{ ed.institution }}</div>
               </div>
@@ -136,8 +281,8 @@
           <article class="crd" style="padding:30px;display:grid;gap:15px;align-content:start;">
             <div style="display:flex;justify-content:space-between;gap:16px;align-items:center;">
               <div style="display:flex;align-items:center;gap:14px;min-width:0;">
-                <div style="width:46px;height:46px;flex:none;border:1px solid #262a31;border-radius:10px;background:#0f1114;overflow:hidden;">
-                  <img src="uploads/itc_logo.png" alt="Institute of Technology of Cambodia" style="width:100%;height:100%;object-fit:contain;display:block;"/>
+                <div style="width:46px;height:46px;flex:none;border:1px solid #2b2f36;border-radius:10px;background:#f4f4f5;overflow:hidden;padding:5px;">
+                  <img src="assets/logo/itc.png" alt="Institute of Technology of Cambodia" style="width:100%;height:100%;object-fit:contain;display:block;">
                 </div>
                 <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;color:#6f737b;line-height:1.4;">{{ ed.institution }}</div>
               </div>
@@ -163,17 +308,20 @@
       </div>
     </section>
 
-    <section class="rv" id="experience" data-screen-label="Experience" style="padding:clamp(64px,9vw,116px) 0 0;scroll-margin-top:90px;">
+    <section class="rv" id="experience" data-screen-label="Experience" data-n="02" style="padding:clamp(64px,9vw,116px) 0 0;scroll-margin-top:90px;">
       <p class="kick">02 — Experience</p>
       <h2 class="h2" style="font-size:clamp(34px,4.6vw,60px);margin-bottom:40px;">Experience</h2>
       <div style="display:grid;grid-template-columns:14px 1fr;column-gap:26px;">
         <sc-for list="{{ experiences }}" as="exp" hint-placeholder-count="4">
           <div style="display:grid;grid-template-rows:auto 1fr;justify-items:center;">
-            <div style="width:9px;height:9px;border-radius:50%;background:#f0a930;margin-top:9px;box-shadow:0 0 0 4px rgba(240,169,48,0.14);"></div>
-            <div style="width:1px;background:#23262c;"></div>
+            <div class="tdot" style="width:9px;height:9px;border-radius:50%;background:#f0a930;margin-top:9px;box-shadow:0 0 0 4px rgba(240,169,48,0.14);"></div>
+            <div class="tline" style="width:1px;background:#23262c;"></div>
           </div>
           <div style="padding-bottom:34px;display:grid;gap:12px;">
-            <div style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;">
+            <div style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;">
+              <div style="width:40px;height:40px;flex:none;border:1px solid #2b2f36;border-radius:9px;background:#f4f4f5;overflow:hidden;padding:4px;">
+                <img data-src="{{ exp.logoSrc }}" alt="{{ exp.org }}" style="width:100%;height:100%;object-fit:contain;display:block;"/>
+              </div>
               <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.02em;margin:0;">{{ exp.role }}</h3>
               <span style="font-size:13px;color:#f0a930;letter-spacing:0.03em;">{{ exp.period }}</span>
             </div>
@@ -193,12 +341,13 @@
       </div>
     </section>
 
-    <section class="rv" id="work" data-screen-label="Featured Project" style="padding:clamp(64px,9vw,116px) 0 0;scroll-margin-top:90px;">
+    <section class="rv" id="work" data-screen-label="Featured Project" data-n="03" style="padding:clamp(64px,9vw,116px) 0 0;scroll-margin-top:90px;">
       <p class="kick">03 — Featured Project</p>
       <h2 class="h2" style="margin-bottom:38px;">{{ featuredProject.title }}</h2>
       <div style="border-radius:18px;overflow:hidden;border:1px solid #23262c;background:#14161a;">
-        <div style="width:100%;aspect-ratio:16/9;background:#0f1114;display:block;overflow:hidden;min-height:0;">
-          <img src="uploads/0701.gif" alt="Vision-Based Delta Robot Pick-and-Place System (ROS 2)" style="width:100%;height:100%;object-fit:contain;display:block;"/>
+        <div style="width:100%;aspect-ratio:16/9;background:#0f1114;display:block;overflow:hidden;min-height:0;position:relative;">
+          <div class="ticks"><i></i><i></i><i></i><i></i></div>
+          <img id="featImg" src="assets/img/delta-robot.gif" alt="Vision-Based Delta Robot Pick-and-Place System (ROS 2)" style="width:100%;height:100%;object-fit:contain;display:block;">
         </div>
         <div class="featGrid" style="display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,52px);padding:clamp(28px,4vw,44px);">
           <div style="display:grid;gap:22px;align-content:start;">
@@ -219,14 +368,14 @@
       </div>
     </section>
 
-    <section class="rv" data-screen-label="Other Projects" style="padding:clamp(56px,7vw,88px) 0 0;">
+    <section class="rv" data-screen-label="Other Projects" data-n="04" style="padding:clamp(56px,7vw,88px) 0 0;">
       <p class="kick">04 — Other Projects</p>
       <h2 class="h2" style="margin-bottom:38px;">Selected work</h2>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;">
+      <div class="stg" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;">
         <sc-for list="{{ projPcb }}" as="p" hint-placeholder-count="1">
           <article class="crd" style="overflow:hidden;display:grid;grid-template-rows:auto 1fr;">
             <div style="width:100%;height:210px;background:#0f1114;">
-              <img src="uploads/closeLook.jpg" alt="Multi-Layer PCB Design for Drones" style="width:100%;height:100%;object-fit:contain;display:block;"/>
+              <img src="assets/img/drone-pcb.jpg" alt="Multi-Layer PCB Design for Drones" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;">
             </div>
             <div style="padding:26px;display:grid;gap:15px;align-content:start;">
               <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;color:#6f737b;">{{ p.kicker }}</div>
@@ -250,7 +399,7 @@
         <sc-for list="{{ projRobocon }}" as="p" hint-placeholder-count="1">
           <article class="crd" style="overflow:hidden;display:grid;grid-template-rows:auto 1fr;">
             <div style="width:100%;height:210px;background:#0f1114;">
-              <img src="uploads/photo_2024-07-03_16-52-05.jpg" alt="Competition Robot — Robocon Cambodia" style="width:100%;height:100%;object-fit:cover;display:block;"/>
+              <img src="assets/img/robocon.jpg" alt="Competition Robot — Robocon Cambodia" style="width:100%;height:100%;object-fit:cover;display:block;">
             </div>
             <div style="padding:26px;display:grid;gap:15px;align-content:start;">
               <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;color:#6f737b;">{{ p.kicker }}</div>
@@ -274,16 +423,17 @@
       </div>
     </section>
 
-    <section class="rv" id="media" data-screen-label="Media" style="padding:clamp(64px,9vw,116px) 0 0;scroll-margin-top:90px;">
+    <section class="rv" id="media" data-screen-label="Media" data-n="05" style="padding:clamp(64px,9vw,116px) 0 0;scroll-margin-top:90px;">
       <p class="kick">05 — Media</p>
       <h2 class="h2" style="margin-bottom:10px;">Media library</h2>
       <p style="font-size:16px;color:#8d9099;max-width:60ch;margin:0 0 38px;">Reports, defense slides, and certificates. Click any item to open it in a viewer.</p>
-      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;">
+      <div class="stg" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;">
         <sc-for list="{{ media }}" as="m" hint-placeholder-count="6">
           <article class="crd" style="padding:24px;display:grid;gap:13px;align-content:start;">
+            <div class="pv"><img data-src="{{ m.cover }}" alt="{{ m.title }} first page" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block;"/></div>
             <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
               <span class="chip hot">{{ m.type }}</span>
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5c6068" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5c6068" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>
             </div>
             <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;line-height:1.3;letter-spacing:-0.015em;margin:0;">{{ m.title }}</h3>
             <p style="font-size:14px;line-height:1.6;color:#8d9099;margin:0;text-wrap:pretty;">{{ m.desc }}</p>
@@ -293,23 +443,23 @@
       </div>
     </section>
 
-    <section class="rv" id="contact" data-screen-label="Contact" style="padding:clamp(64px,9vw,116px) 0 0;scroll-margin-top:90px;">
+    <section class="rv" id="contact" data-screen-label="Contact" data-n="06" style="padding:clamp(64px,9vw,116px) 0 0;scroll-margin-top:90px;">
       <p class="kick">06 — Contact</p>
-      <h2 class="h2" style="font-size:clamp(36px,5.4vw,68px);margin-bottom:44px;">Let's build<br/>something together.</h2>
+      <h2 class="h2" style="font-size:clamp(36px,5.4vw,68px);margin-bottom:44px;">Let's build<br>something together.</h2>
       <div class="contactGrid crd" style="padding:clamp(30px,4vw,48px);display:grid;grid-template-columns:1fr auto;gap:clamp(28px,4vw,56px);align-items:center;">
         <div style="display:grid;gap:16px;font-size:16px;color:#a9acb4;">
-          <div style="display:flex;gap:13px;align-items:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f0a930" stroke-width="1.5" style="flex:none;"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg><a href="mailto:uymonyrotanaksambath@gmail.com">uymonyrotanaksambath@gmail.com</a></div>
-          <div style="display:flex;gap:13px;align-items:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f0a930" stroke-width="1.5" style="flex:none;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>012 996 138</span></div>
-          <div style="display:flex;gap:13px;align-items:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f0a930" stroke-width="1.5" style="flex:none;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/><path d="M9.2 9.1c.2-.5.4-.5.7-.5h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.4.5c-.1.2-.2.3 0 .6.4.7 1.2 1.5 1.9 1.9.2.1.4.1.5 0l.5-.5c.2-.2.4-.2.6-.1l1.5.7c.3.2.4.3.4.5v.5c0 .4-.2.6-.6.8-.4.2-1 .3-1.6.1-1.1-.3-2.4-1.1-3.4-2.1-1-1-1.8-2.3-2.1-3.4-.2-.6-.1-1.2.1-1.6z"/></svg><a href="https://wa.me/85512996138" target="_blank" rel="noopener">WhatsApp — +855 12 996 138</a></div>
-          <div style="display:flex;gap:13px;align-items:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f0a930" stroke-width="1.5" style="flex:none;"><path d="M21.5 4.3 2.9 11.2c-.8.3-.8 1.4 0 1.7l4.4 1.5 1.7 5c.2.7 1.1.9 1.6.3l2.3-2.6 4.4 3.2c.6.4 1.4.1 1.6-.6l3.4-14.5c.2-.8-.6-1.5-1.3-1.2z"/><path d="m7.3 14.4 9.9-7-7.4 8.3"/></svg><a href="https://t.me/+85512996138" target="_blank" rel="noopener">Telegram — +855 12 996 138</a></div>
-          <div style="display:flex;gap:13px;align-items:flex-start;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f0a930" stroke-width="1.5" style="flex:none;margin-top:3px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Street 109, №26AE₃, Sangkat Monorum, Khan Prampi Makara, Phnom Penh</span></div>
-          <div style="display:flex;gap:13px;align-items:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f0a930" stroke-width="1.5" style="flex:none;"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><a href="https://www.linkedin.com/in/uy-monyrotanak-sambath-a5a60a295/" target="_blank" rel="noopener">linkedin.com/in/uy-monyrotanak-sambath</a></div>
+          <div style="display:flex;gap:13px;align-items:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f0a930" stroke-width="1.5" style="flex:none;"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg><a href="mailto:uymonyrotanaksambath@gmail.com">uymonyrotanaksambath@gmail.com</a></div>
+          <div style="display:flex;gap:13px;align-items:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f0a930" stroke-width="1.5" style="flex:none;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><span>012 996 138</span></div>
+          <div style="display:flex;gap:13px;align-items:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f0a930" stroke-width="1.5" style="flex:none;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path><path d="M9.2 9.1c.2-.5.4-.5.7-.5h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.4.5c-.1.2-.2.3 0 .6.4.7 1.2 1.5 1.9 1.9.2.1.4.1.5 0l.5-.5c.2-.2.4-.2.6-.1l1.5.7c.3.2.4.3.4.5v.5c0 .4-.2.6-.6.8-.4.2-1 .3-1.6.1-1.1-.3-2.4-1.1-3.4-2.1-1-1-1.8-2.3-2.1-3.4-.2-.6-.1-1.2.1-1.6z"></path></svg><a href="https://wa.me/85512996138" target="_blank" rel="noopener">WhatsApp — +855 12 996 138</a></div>
+          <div style="display:flex;gap:13px;align-items:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f0a930" stroke-width="1.5" style="flex:none;"><path d="M21.5 4.3 2.9 11.2c-.8.3-.8 1.4 0 1.7l4.4 1.5 1.7 5c.2.7 1.1.9 1.6.3l2.3-2.6 4.4 3.2c.6.4 1.4.1 1.6-.6l3.4-14.5c.2-.8-.6-1.5-1.3-1.2z"></path><path d="m7.3 14.4 9.9-7-7.4 8.3"></path></svg><a href="https://t.me/+85512996138" target="_blank" rel="noopener">Telegram — +855 12 996 138</a></div>
+          <div style="display:flex;gap:13px;align-items:flex-start;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f0a930" stroke-width="1.5" style="flex:none;margin-top:3px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>Street 109, №26AE₃, Sangkat Monorum, Khan Prampi Makara, Phnom Penh</span></div>
+          <div style="display:flex;gap:13px;align-items:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f0a930" stroke-width="1.5" style="flex:none;"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg><a href="https://www.linkedin.com/in/uy-monyrotanak-sambath-a5a60a295/" target="_blank" rel="noopener">linkedin.com/in/uy-monyrotanak-sambath</a></div>
         </div>
         <div style="display:grid;gap:12px;">
           <a href="mailto:uymonyrotanaksambath@gmail.com" class="b1" style="justify-content:center;">Email Me</a>
           <a href="https://wa.me/85512996138" target="_blank" rel="noopener" class="b2" style="justify-content:center;">Message on WhatsApp</a>
           <a href="https://t.me/+85512996138" target="_blank" rel="noopener" class="b2" style="justify-content:center;">Message on Telegram</a>
-          <a href="uploads/resume.pdf" download="" class="b2" style="justify-content:center;">Download Resume</a>
+          <a href="assets/docs/resume.pdf" download="" class="b2" style="justify-content:center;">Download Resume</a>
         </div>
       </div>
     </section>
@@ -329,7 +479,7 @@
         <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;border-bottom:1px solid #23262c;">
           <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;letter-spacing:-0.01em;">{{ selectedMedia.title }}</div>
           <button type="button" aria-label="Close" class="b2" style="padding:8px;border-radius:8px;" onClick="{{ closeMedia }}">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6 6 18M6 6l12 12"></path></svg>
           </button>
         </div>
         <sc-if value="{{ selectedMedia.embeddable }}" hint-placeholder-val="{{ true }}">
@@ -337,7 +487,7 @@
         </sc-if>
         <sc-if value="{{ selectedMedia.notEmbeddable }}" hint-placeholder-val="{{ false }}">
           <div style="display:grid;place-items:center;align-content:center;gap:20px;padding:40px;text-align:center;">
-            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#f0a930" stroke-width="1.4"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#f0a930" stroke-width="1.4"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>
             <p style="max-width:42ch;font-size:15px;line-height:1.65;color:#9a9da5;margin:0;">Preview isn't available for this PowerPoint file in the browser. Download it to view the slides.</p>
             <a href="{{ selectedMedia.file }}" download="" class="b1">Download File</a>
           </div>
@@ -354,17 +504,17 @@ class Component extends DCLogic {
   state = { selectedMediaId: null };
 
   media = [
-    { id: 'resume', type: 'PDF', title: 'Resume', desc: 'Full one-page resume covering experience, education, skills and certificates.', file: 'uploads/resume.pdf', embeddable: true },
-    { id: 'thesis', type: 'PDF', title: 'Thesis — Vision-Based Delta Robot Pick-and-Place (ROS 2)', desc: 'Full final-year thesis document: forward/inverse kinematics, ROS 2 motor control, RealSense-based detection.', file: 'uploads/thesis.pdf', embeddable: true },
-    { id: 'slides', type: 'Slides (PDF)', title: 'Thesis Defense Slides', desc: '89-slide defense deck: introduction, methodology, results, conclusion.', file: 'uploads/delta_robot_slides.pdf', embeddable: true },
-    { id: 'report', type: 'PDF', title: 'R&D Report — PCB Design for Drones', desc: 'Internship dissertation: schematic design, PCB layout and signal/thermal analysis for a drone flight controller.', file: 'uploads/report.pdf', embeddable: true },
-    { id: 'rnd_ppt', type: 'Slides (PPTX)', title: 'R&D Project Presentation (ECAM)', desc: 'Presentation deck covering the UAVx drone PCB R&D project.', file: 'uploads/rnd_presentation.pptx', embeddable: false },
-    { id: 'certificates', type: 'PDF', title: 'Certificates', desc: 'Merged certificates: Int\u2019l Workshop on Logistics & Manufacturing Automation (Kasetsart University, 2025), English B2 CEFR (Institute of Technology of Cambodia, 2023).', file: 'uploads/certificates.pdf', embeddable: true },
+    { id: 'resume', cover: 'assets/img/cover-resume.png', type: 'PDF', title: 'Resume', desc: 'Full one-page resume covering experience, education, skills and certificates.', file: 'assets/docs/resume.pdf', embeddable: true },
+    { id: 'thesis', cover: 'assets/img/cover-thesis.png', type: 'PDF', title: 'Thesis — Vision-Based Delta Robot Pick-and-Place (ROS 2)', desc: 'Full final-year thesis document: forward/inverse kinematics, ROS 2 motor control, RealSense-based detection.', file: 'assets/docs/thesis.pdf', embeddable: true },
+    { id: 'slides', cover: 'assets/img/cover-slides.png', type: 'Slides (PDF)', title: 'Thesis Defense Slides', desc: '89-slide defense deck: introduction, methodology, results, conclusion.', file: 'assets/docs/thesis-defense-slides.pdf', embeddable: true },
+    { id: 'report', cover: 'assets/img/cover-report.png', type: 'PDF', title: 'R&D Report — PCB Design for Drones', desc: 'Internship dissertation: schematic design, PCB layout and signal/thermal analysis for a drone flight controller.', file: 'assets/docs/rnd-report-drone-pcb.pdf', embeddable: true },
+    { id: 'rnd_ppt', cover: 'assets/img/rnd-presentation-thumb.jpg', type: 'Slides (PPTX)', title: 'R&D Project Presentation (ECAM)', desc: 'Presentation deck covering the UAVx drone PCB R&D project.', file: 'assets/docs/rnd-presentation.pptx', embeddable: false },
+    { id: 'certificates', cover: 'assets/img/cover-certificates.png', type: 'PDF', title: 'Certificates', desc: 'Merged certificates: Int\u2019l Workshop on Logistics & Manufacturing Automation (Kasetsart University, 2025), English B2 CEFR (Institute of Technology of Cambodia, 2023).', file: 'assets/docs/certificates.pdf', embeddable: true },
   ];
 
   experiences = [
     {
-      org: 'Institute of Technology of Cambodia — DC Lab', role: 'Robotics Engineer', period: 'June 2021 – Present (5+ years)',
+      org: 'Institute of Technology of Cambodia — DC Lab', role: 'Robotics Engineer', logoSrc: 'assets/logo/dclab.jpeg', period: 'June 2021 – Present (5+ years)',
       bullets: [
         'Robot control systems and controller circuit design.',
         'Robocon Cambodia: 1st Runner-Up nationally, 9th internationally (2023, Cambodia-hosted).',
@@ -372,12 +522,12 @@ class Component extends DCLogic {
       tags: ['Robot Control', 'Circuit Design'],
     },
     {
-      org: 'UAVx Co., Ltd — AI Farm Robotic Factory', role: 'Drone Engineer Intern', period: '17 Jun – 16 Sep 2024',
+      org: 'UAVx Co., Ltd — AI Farm Robotic Factory', role: 'Drone Engineer Intern', logoSrc: 'assets/logo/uavx.jpg', period: '17 Jun – 16 Sep 2024',
       bullets: ['Schematic design, PCB layout, and assembly for drone flight-controller systems.'],
       tags: ['PCB Design', 'KiCAD'],
     },
     {
-      org: 'Mobile Legends: Bang Bang', role: 'Esports Head/Assistant Coach', period: '2025 – Present',
+      org: 'Mobile Legends: Bang Bang', role: 'Esports Head/Assistant Coach', logoSrc: 'assets/logo/team-flash.png', period: '2025 – Present',
       bullets: [
         'Head Coach: Superman Team and Vanguard Clew. Assistant Coach: Flash KH.',
         'Managed players and team operations, including roster coordination, scheduling, and acting as translator between players.',
@@ -386,7 +536,7 @@ class Component extends DCLogic {
       tags: ['Coaching', 'Strategy', 'Team Management'],
     },
     {
-      org: 'TARAMANA', role: 'English Teaching Volunteer', period: '2023 · 25 hours',
+      org: 'TARAMANA', role: 'English Teaching Volunteer', logoSrc: 'assets/logo/taramana.png', period: '2023 · 25 hours',
       bullets: ['Prepared and taught lessons for kids and adults.'],
       tags: ['Volunteering'],
     },
@@ -397,7 +547,7 @@ class Component extends DCLogic {
       institution: 'ECAM LaSalle, Phnom Penh', program: 'Robotics and Automation Engineering Degree', period: 'Graduating 2026',
       bullets: ['Exchange program participation.', 'Thesis: a vision-based delta robot pick-and-place system.'],
       tags: ['ROS 2', 'Kinematics'],
-      logoId: 'logo-ecam', logoPlaceholder: 'ECAM logo', logoSrc: 'uploads/download.png',
+      logoId: 'logo-ecam', logoPlaceholder: 'ECAM logo', logoSrc: 'assets/logo/ecam-lasalle.png',
     },
     {
       institution: 'Institute of Technology of Cambodia', program: 'Telecommunication and Network Engineering', period: '2020 – 2023',
@@ -406,7 +556,7 @@ class Component extends DCLogic {
         'Short courses: MATLAB/Simulink, KiCAD, SolidWorks (DC Lab).',
       ],
       tags: ['MATLAB/Simulink', 'SolidWorks'],
-      logoId: 'logo-itc', logoPlaceholder: 'ITC logo', logoSrc: 'uploads/itc_logo.png',
+      logoId: 'logo-itc', logoPlaceholder: 'ITC logo', logoSrc: 'assets/logo/itc.png',
     },
   ];
 
@@ -419,7 +569,7 @@ class Component extends DCLogic {
     document.addEventListener('keydown', this._onKey);
 
     const de = document.documentElement;
-    this._revealAll = () => document.querySelectorAll('.rv').forEach(el => el.classList.add('on'));
+    this._revealAll = () => document.querySelectorAll('.rv, .stg').forEach(el => el.classList.add('on'));
 
     // Locate the element that actually scrolls; may be none in embedded contexts.
     let scroller = null;
@@ -431,14 +581,46 @@ class Component extends DCLogic {
     }
     this._scroller = scroller;
 
+    this._hydrateImgs = () => {
+      document.querySelectorAll('img[data-src]').forEach(im => {
+        const src = im.getAttribute('data-src');
+        if (src && src.indexOf('{{') === -1 && !im.getAttribute('src')) im.setAttribute('src', src);
+      });
+    };
+
+    this._syncPreviews = () => { this._hydrateImgs(); };
+
+    this._onMove = (e) => {
+      const card = e.target && e.target.closest ? e.target.closest('.crd') : null;
+      if (!card) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      const cx = (e.clientX - r.left) / r.width - 0.5;
+      const cy = (e.clientY - r.top) / r.height - 0.5;
+      card.style.setProperty('--tx', (cx * 4.5).toFixed(2) + 'deg');
+      card.style.setProperty('--ty', (-cy * 3.5).toFixed(2) + 'deg');
+    };
+    this._onLeave = (e) => {
+      const card = e.target && e.target.closest ? e.target.closest('.crd') : null;
+      if (card) { ['--mx','--my','--tx','--ty'].forEach(p => card.style.removeProperty(p)); }
+    };
+    document.addEventListener('pointermove', this._onMove, { passive: true });
+    document.addEventListener('pointerout', this._onLeave, { passive: true });
+
+    this._onVis = () => {
+      if (document.hidden) return;
+      if (this._syncPreviews) this._syncPreviews();
+      if (this._syncNav) this._syncNav();
+    };
+    document.addEventListener('visibilitychange', this._onVis);
+
     // --- Nav highlight: works off whichever scroll offset is live. ---
     this._ids = ['about','education','experience','work','media','contact'];
     this._syncNav = () => {
       const vh = (scroller ? scroller.clientHeight : de.clientHeight) || 1;
       const probe = vh * 0.35;
       let active = null;
-      // First-frame guard: before layout settles every rect.top is ~0, which
-      // would match every section and stick the highlight on the last id.
       const first = document.getElementById(this._ids[0]);
       if (!first || first.getBoundingClientRect().top === 0) {
         document.querySelectorAll('.navlink').forEach(a => a.classList.remove('act'));
@@ -450,61 +632,115 @@ class Component extends DCLogic {
       });
       document.querySelectorAll('.navlink').forEach(a => a.classList.toggle('act', a.dataset.nav === active));
     };
+
+    this._syncMotion = () => {
+      const doc = scroller || de;
+      const top = scroller ? scroller.scrollTop : (window.scrollY || de.scrollTop || 0);
+      const max = Math.max(1, doc.scrollHeight - (scroller ? scroller.clientHeight : de.clientHeight));
+      const pct = Math.min(1, Math.max(0, top / max));
+      const vw = (scroller ? scroller.clientWidth : de.clientWidth) || 1;
+      const vh = (scroller ? scroller.clientHeight : de.clientHeight) || 1;
+
+      const bar = document.getElementById('prog');
+      if (bar) bar.style.width = (pct * 100).toFixed(2) + '%';
+
+      const amb = document.getElementById('amb');
+      if (amb) {
+        amb.style.opacity = '1';
+        amb.style.transform = 'translate(' + (vw * 0.55 - vw * 0.3 * pct).toFixed(0) + 'px,' + (vh * 0.1 + vh * 0.5 * pct).toFixed(0) + 'px)';
+      }
+
+      const amb2 = document.getElementById('amb2');
+      if (amb2) {
+        amb2.style.opacity = '1';
+        amb2.style.transform = 'translate(' + (-vw * 0.12 + vw * 0.42 * pct).toFixed(0) + 'px,' + (vh * 0.62 - vh * 0.45 * pct).toFixed(0) + 'px)';
+      }
+
+      const photo = document.getElementById('heroPhoto');
+      if (photo) photo.style.transform = 'translateY(' + Math.min(14, top * 0.03).toFixed(1) + 'px)';
+
+      const hdr = document.getElementById('hdr');
+      if (hdr) hdr.classList.toggle('sm', top > 40);
+
+      document.querySelectorAll('.tline').forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (!r.height) return;
+        const p = Math.min(1, Math.max(0, (vh * 0.62 - r.top) / r.height));
+        el.style.setProperty('--fill', (p * 100).toFixed(1) + '%');
+      });
+      document.querySelectorAll('.tdot').forEach(el => {
+        el.classList.toggle('lit', el.getBoundingClientRect().top < vh * 0.62);
+      });
+    };
+
     this._onScroll = () => {
       if (this._raf) return;
-      this._raf = requestAnimationFrame(() => { this._raf = 0; this._syncNav(); });
+      this._raf = requestAnimationFrame(() => {
+        this._raf = 0;
+        this._syncNav();
+        this._syncMotion();
+        if (this._syncPreviews) this._syncPreviews();
+      });
     };
     this._scrollTargets = [window, document, scroller].filter(Boolean);
     this._scrollTargets.forEach(t => t.addEventListener('scroll', this._onScroll, { passive: true }));
+
     this._syncNav();
-    // Layout/fonts settle after mount — re-run so the highlight can't stay stale.
+    this._syncMotion();
+    if (this._syncPreviews) this._syncPreviews();
     this._navTimers = [80, 200, 700, 1600].map(ms => setTimeout(this._syncNav, ms));
+    this._pvTimers = [300, 900, 2000, 3500].map(ms => setTimeout(() => this._syncPreviews && this._syncPreviews(), ms));
     if (window.ResizeObserver) {
       this._ro = new ResizeObserver(this._onScroll);
       this._ro.observe(document.body);
     }
 
     // Unconditional net: content can never remain hidden.
-    this._failsafe = setTimeout(() => { this._revealAll(); this._syncNav(); }, 1500);
+    this._failsafe = setTimeout(() => {
+      // A hidden/throttled tab freezes the clock at 0 — that is not a dead engine.
+      if (!document.hidden) {
+        const total = document.getAnimations ? document.getAnimations().length : 1;
+        const probe = document.querySelector('.rv.on');
+        if (!total && probe && getComputedStyle(probe).opacity === '0') de.classList.remove('canmotion');
+      }
+      this._revealAll();
+      this._syncNav();
+    }, 1500);
 
     // --- Reveal: only hide content if the animation clock actually advances. ---
-    this._startReveal = (clockLive) => {
+    this._startReveal = () => {
       if (this._started) return;
       this._started = true;
-      if (!clockLive) { this._revealAll(); this._syncNav(); return; }
-
       de.classList.add('canmotion');
       this._reveal = new IntersectionObserver((entries) => {
         entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('on'); this._reveal.unobserve(en.target); } });
       }, { root: scroller, rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
 
       this._attach = () => {
-        document.querySelectorAll('.rv:not(.on)').forEach(el => this._reveal.observe(el));
+        document.querySelectorAll('.rv:not(.on), .stg:not(.on)').forEach(el => this._reveal.observe(el));
         this._syncNav();
+        if (this._syncPreviews) this._syncPreviews();
       };
       this._attach();
       this._t = setTimeout(this._attach, 600);
     };
 
-    // Race the rAF clock probe against a timer: if rAF never fires, the clock
-    // is dead and everything reveals immediately.
-    const t0 = document.timeline ? document.timeline.currentTime : null;
-    this._probe = setTimeout(() => this._startReveal(false), 120);
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      const t1 = document.timeline ? document.timeline.currentTime : null;
-      clearTimeout(this._probe);
-      this._startReveal(t0 != null && t1 != null && t1 > t0);
-    }));
+    // Motion is assumed. If animations never paint, the failsafe above
+    // strips motion mode and reveals everything.
+    this._startReveal();
   }
 
   componentDidUpdate() { if (this._attach) this._attach(); }
 
   componentWillUnmount() {
     document.removeEventListener('keydown', this._onKey);
+    if (this._onMove) document.removeEventListener('pointermove', this._onMove);
+    if (this._onLeave) document.removeEventListener('pointerout', this._onLeave);
+    if (this._onVis) document.removeEventListener('visibilitychange', this._onVis);
     clearTimeout(this._t);
     clearTimeout(this._failsafe);
-    clearTimeout(this._probe);
     if (this._navTimers) this._navTimers.forEach(clearTimeout);
+    if (this._pvTimers) this._pvTimers.forEach(clearTimeout);
     if (this._ro) this._ro.disconnect();
     if (this._onScroll && this._scrollTargets) this._scrollTargets.forEach(t => t.removeEventListener('scroll', this._onScroll));
     if (this._reveal) this._reveal.disconnect();
@@ -519,7 +755,7 @@ class Component extends DCLogic {
         kicker: 'ECAM LaSalle · Thesis, Early 2026', title: 'Vision-Based Delta Robot Pick-and-Place System (ROS 2)',
         desc: 'A vision-guided Delta parallel robot: forward/inverse kinematics, ROS 2 motor control over CAN bus, and camera-based object detection with a RealSense D455 on Jetson Orin Nano.',
         tags: ['ROS 2', 'CAN Bus', 'RealSense D455', 'Jetson Orin Nano'],
-        imgId: 'proj-delta-gif', imgPlaceholder: 'Drop a Delta robot photo', imgSrc: 'uploads/0701.gif', imgFit: 'cover',
+        imgId: 'proj-delta-gif', imgPlaceholder: 'Drop a Delta robot photo', imgSrc: 'assets/img/delta-robot.gif', imgFit: 'cover',
         mediaLinks: [
           { label: 'Read Thesis', open: this.openMedia('thesis') },
           { label: 'Defense Slides', open: this.openMedia('slides') },
@@ -529,7 +765,7 @@ class Component extends DCLogic {
         kicker: 'UAVx Co., Ltd · Internship R&D, 2024', title: 'Multi-Layer PCB Design for Drones',
         desc: 'Schematic and PCB layout for a drone flight-controller stack (STM32F405RGTx, BMI088, BMP388, nRF51x22, RFX2411N), covering signal/power integrity and thermal management.',
         tags: ['PCB Design', 'KiCAD', 'STM32'],
-        imgId: 'proj-pcb', imgPlaceholder: 'Drop a PCB / drone photo', imgSrc: 'uploads/closeLook.jpg', imgFit: 'contain',
+        imgId: 'proj-pcb', imgPlaceholder: 'Drop a PCB / drone photo', imgSrc: 'assets/img/drone-pcb.jpg', imgFit: 'contain',
         mediaLinks: [
           { label: 'Read Report', open: this.openMedia('report') },
           { label: 'View Slides', open: this.openMedia('rnd_ppt') },
@@ -539,7 +775,7 @@ class Component extends DCLogic {
         kicker: 'Institute of Technology of Cambodia, DC Lab · Robocon Cambodia, 2023 (Cambodia-hosted)', title: 'Competition Robot — Robocon Cambodia',
         desc: 'Coded control systems and built controller circuitry for a competition robot; placed 1st Runner-Up nationally and 9th internationally.',
         tags: ['Robot Control', 'Circuit Design'],
-        imgId: 'proj-robocon', imgPlaceholder: 'Drop a Robocon photo', imgSrc: 'uploads/photo_2024-07-03_16-52-05.jpg', imgFit: 'cover',
+        imgId: 'proj-robocon', imgPlaceholder: 'Drop a Robocon photo', imgSrc: 'assets/img/robocon.jpg', imgFit: 'cover',
         mediaLinks: [],
       },
     ];
@@ -557,7 +793,13 @@ class Component extends DCLogic {
       otherProjects,
       projPcb: [otherProjects[0]],
       projRobocon: [otherProjects[1]],
-      media: this.media.map(m => ({ ...m, actionLabel: m.embeddable ? 'View' : 'Download', open: this.openMedia(m.id) })),
+      media: this.media.map(m => ({
+        ...m,
+        notEmbeddable: !m.embeddable,
+        previewFile: m.embeddable ? m.file + '#page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH' : '',
+        actionLabel: m.embeddable ? 'View' : 'Download',
+        open: this.openMedia(m.id),
+      })),
       hasSelectedMedia: !!selectedRaw,
       selectedMedia: selectedRaw ? { ...selectedRaw, notEmbeddable: !selectedRaw.embeddable } : {},
       closeMedia: this.closeMedia,
