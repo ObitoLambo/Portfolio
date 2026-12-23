@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uy Monyrotanak Sambath · Portfolio</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -10,810 +11,978 @@
 <helmet>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Barlow:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=Inter:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <style>
+    :root { --bg:#09090b; --card:#111113; --card2:#16161a; --line:#23232a; --line2:#2e2e36; --tx:#f5f4f1; --mut:#a1a1aa; --dim:#8b8b94; --acc:#f0a930; --acc2:#ffc061; --r:22px; }
     html { scroll-behavior: smooth; }
-    body { margin: 0; background: #0d0e10; color: #f4f4f5; font-family: 'Barlow', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-    * { box-sizing: border-box; }
-    a { color: #f0a930; text-decoration: none; }
-    a:hover { color: #ffc061; }
-    ::selection { background: rgba(240,169,48,0.3); }
-    :focus-visible { outline: 2px solid #f0a930; outline-offset: 3px; }
-    @keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
-    html.canmotion .rv { opacity: 0; }
-    html.canmotion .rv.on { animation: rise 0.75s cubic-bezier(0.16,0.84,0.3,1) forwards; }
-    .navlink { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: #8d9099; padding: 6px 0; border-bottom: 1px solid transparent; transition: color 0.25s, border-color 0.25s; }
-    .navlink:hover { color: #f4f4f5; }
-    .navlink.act { color: #f0a930; border-bottom-color: #f0a930; }
-    .crd { background: #14161a; border: 1px solid #23262c; border-radius: 14px; transition: transform 0.3s cubic-bezier(0.16,0.84,0.3,1), border-color 0.3s, box-shadow 0.3s; }
-    .crd:hover { transform: translateY(-5px); border-color: #35393f; box-shadow: 0 18px 44px rgba(0,0,0,0.5); }
-    .chip { font-size: 12px; letter-spacing: 0.04em; padding: 5px 11px; border-radius: 999px; border: 1px solid #2c3037; color: #b6b9c0; background: #1a1d22; white-space: nowrap; }
-    .chip.hot { border-color: rgba(240,169,48,0.35); color: #f0a930; background: rgba(240,169,48,0.08); }
-    .b1 { display:inline-flex; align-items:center; gap:9px; font-family:'Space Grotesk',sans-serif; font-size:14px; font-weight:500; letter-spacing:0.02em; padding:12px 22px; border-radius:9px; border:1px solid transparent; cursor:pointer; background:#f0a930; color:#0d0e10; transition:background 0.22s, transform 0.22s; }
-    .b1:hover { background:#ffc061; transform:translateY(-2px); color:#0d0e10; }
-    .b2 { display:inline-flex; align-items:center; gap:9px; font-family:'Space Grotesk',sans-serif; font-size:14px; font-weight:500; letter-spacing:0.02em; padding:12px 22px; border-radius:9px; border:1px solid #2f333a; cursor:pointer; background:transparent; color:#f4f4f5; transition:border-color 0.22s, background 0.22s, transform 0.22s; }
-    .b2:hover { border-color:#f0a930; background:rgba(240,169,48,0.07); transform:translateY(-2px); color:#f4f4f5; }
-    .h2 { font-family:'Space Grotesk',sans-serif; font-weight:600; letter-spacing:-0.025em; line-height:1.04; font-size:clamp(30px,3.6vw,46px); margin:0; }
-    .kick { font-family:'Space Grotesk',sans-serif; font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:#f0a930; margin:0 0 14px; }
-    /* --- dynamic layer --- */
-    #amb2 { position:fixed; pointer-events:none; z-index:0; width:46vw; height:46vw; max-width:640px; max-height:640px; border-radius:50%;
-      background:radial-gradient(circle, rgba(89,128,166,0.13), transparent 66%); filter:blur(16px); opacity:0;
-      transition:transform 1.3s cubic-bezier(0.16,0.84,0.3,1), opacity 0.9s; }
-    #radar { position:fixed; top:-22vw; right:-16vw; width:64vw; height:64vw; max-width:900px; max-height:900px; pointer-events:none; z-index:0;
-      border-radius:50%; background:conic-gradient(from 0deg, rgba(240,169,48,0.09), transparent 22%, transparent 100%);
-      mask-image:radial-gradient(circle, transparent 38%, #000 44%, #000 68%, transparent 74%);
-      animation:spin 26s linear infinite; }
-    @keyframes spin { to { transform:rotate(360deg); } }
-    #floor { position:fixed; left:-30%; right:-30%; bottom:0; height:34vh; pointer-events:none; z-index:0; overflow:hidden;
-      perspective:220px; perspective-origin:50% 0%; mask-image:linear-gradient(180deg, transparent, #000 55%, transparent); }
-    #floor::before { content:''; position:absolute; inset:-60% -0% -60% 0; transform:rotateX(72deg);
-      background-image:linear-gradient(rgba(240,169,48,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(89,128,166,0.13) 1px, transparent 1px);
-      background-size:70px 70px; animation:approach 5.5s linear infinite; }
-    @keyframes approach { to { background-position:0 70px, 70px 0; } }
-    #vig { position:fixed; inset:0; pointer-events:none; z-index:0;
-      background:radial-gradient(ellipse 120% 80% at 50% 40%, transparent 40%, rgba(9,10,12,0.72) 100%); }
-    #bgfx { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
-    #bgfx svg { position:absolute; inset:0; width:100%; height:100%; }
-    .trace { fill:none; stroke:#f0a930; stroke-width:1; stroke-opacity:0.16; stroke-dasharray:10 190; animation:flow 14s linear infinite; }
-    .trace.t2 { animation-duration:19s; animation-delay:-4s; stroke-opacity:0.12; }
-    .trace.t3 { animation-duration:24s; animation-delay:-9s; stroke-opacity:0.1; }
-    .trace.t4 { animation-duration:17s; animation-delay:-2s; stroke-opacity:0.13; }
-    @keyframes flow { to { stroke-dashoffset:-200; } }
-    .pad { fill:#f0a930; fill-opacity:0.2; animation:blip 5.5s ease-in-out infinite; }
-    .pad.p2 { animation-delay:-1.4s; }
-    .pad.p3 { animation-delay:-2.8s; }
-    .pad.p4 { animation-delay:-4.1s; }
-    @keyframes blip { 0%,100% { fill-opacity:0.1; r:3; } 50% { fill-opacity:0.34; r:4.4; } }
-    #sweep { position:absolute; left:0; right:0; height:280px; top:-280px;
-      background:linear-gradient(180deg, transparent, rgba(240,169,48,0.045), transparent);
-      animation:sweep 11s cubic-bezier(0.6,0.05,0.4,0.95) infinite; }
-    @keyframes sweep { 0% { top:-280px; } 100% { top:100%; } }
-    #grid { position:fixed; inset:0; pointer-events:none; z-index:0; opacity:0.5;
-      background-image:linear-gradient(rgba(240,169,48,0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(240,169,48,0.045) 1px, transparent 1px);
-      background-size:52px 52px; mask-image:radial-gradient(ellipse at 50% 0%, #000 0%, transparent 78%); animation:drift 34s linear infinite; }
-    @keyframes drift { to { background-position:52px 52px, 52px 52px; } }
-    #hdr { transition:padding 0.35s cubic-bezier(0.16,0.84,0.3,1), background 0.35s, box-shadow 0.35s; }
-    #hdr.sm { background:rgba(13,14,16,0.94); box-shadow:0 10px 30px rgba(0,0,0,0.4); }
-    #hdr.sm .hdrIn { padding-top:10px; padding-bottom:10px; }
-    .hdrIn { transition:padding 0.35s cubic-bezier(0.16,0.84,0.3,1); }
-    .kick { display:flex; align-items:center; gap:16px; }
-    .kick::after { content:''; height:1px; flex:1; background:linear-gradient(90deg, rgba(240,169,48,0.55), transparent); transform:scaleX(0); transform-origin:left; transition:transform 1.2s cubic-bezier(0.16,0.84,0.3,1) 0.15s; }
-    .rv.on .kick::after, .stg.on .kick::after { transform:scaleX(1); }
-    .crd { background-color:#14161a; background-image:radial-gradient(340px circle at var(--mx,-300px) var(--my,-300px), rgba(240,169,48,0.085), transparent 66%); }
-    .crd:hover svg[stroke="#5c6068"] { stroke:#f0a930; }
-    .crd svg { transition:stroke 0.3s; }
-    .tline { position:relative; }
-    .tline::after { content:''; position:absolute; left:0; top:0; width:100%; height:var(--fill,0%); background:linear-gradient(180deg,#f0a930,rgba(240,169,48,0.25)); transition:height 0.25s linear; }
-    .tdot.lit { transform:scale(1.25); }
-    .ticks { position:absolute; inset:12px; pointer-events:none; }
-    .ticks i { position:absolute; width:13px; height:13px; border:1px solid rgba(240,169,48,0.55); }
-    .ticks i:nth-child(1) { top:0; left:0; border-right:0; border-bottom:0; }
-    .ticks i:nth-child(2) { top:0; right:0; border-left:0; border-bottom:0; }
-    .ticks i:nth-child(3) { bottom:0; left:0; border-right:0; border-top:0; }
-    .ticks i:nth-child(4) { bottom:0; right:0; border-left:0; border-top:0; }
+    body { margin:0; background:var(--bg); color:var(--tx); font-family:'Inter', system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+    * { box-sizing:border-box; }
+    a { color:inherit; text-decoration:none; }
+    ::selection { background:var(--acc); color:#09090b; }
+    :focus-visible { outline:2px solid var(--acc); outline-offset:3px; border-radius:6px; }
+    .wrap { max-width:1240px; margin:0 auto; padding:0 clamp(16px,3vw,40px); }
+    .hd { font-family:'Inter Tight', sans-serif; }
+    .sf { font-family:'Instrument Serif', Georgia, serif; font-style:italic; font-weight:400; letter-spacing:-0.01em; }
+    .mono { font-family:'JetBrains Mono', ui-monospace, monospace; font-size:12px; letter-spacing:0.04em; text-transform:uppercase; color:var(--dim); }
+    .acc { color:var(--acc); }
 
-    #prog { position:fixed; top:0; left:0; height:2px; width:0; background:linear-gradient(90deg,#f0a930,#ffc061); z-index:60; transition:width 0.12s linear; }
-    .amb { position:fixed; pointer-events:none; z-index:0; width:52vw; height:52vw; max-width:760px; max-height:760px; border-radius:50%; background:radial-gradient(circle,rgba(240,169,48,0.11),transparent 66%); filter:blur(14px); transition:transform 1.1s cubic-bezier(0.16,0.84,0.3,1), opacity 0.8s; opacity:0; }
-    .crd { position:relative; }
-    html.canmotion .h2 { clip-path:inset(0 0 108% 0); transition:clip-path 0.95s cubic-bezier(0.16,0.84,0.3,1) 0.1s; }
-    html.canmotion .rv.on .h2, html.canmotion .stg.on .h2 { clip-path:inset(0 0 -14% 0); }
-    html.canmotion .nm { background:linear-gradient(100deg,#f4f4f5 34%,#ffd88a 50%,#f4f4f5 66%); background-size:260% 100%; background-position:120% 0;
-      -webkit-background-clip:text; background-clip:text; color:transparent; animation:sheen 9s ease-in-out infinite 1.2s; }
-    @keyframes sheen { 0% { background-position:120% 0; } 55%,100% { background-position:-40% 0; } }
-    #featImg { animation:kb 24s ease-in-out infinite alternate; }
-    @keyframes kb { from { transform:scale(1); } to { transform:scale(1.05); } }
-    main section { position:relative; }
-    main section[data-n]::after { content:attr(data-n); position:absolute; z-index:-1; right:-6px; top:clamp(34px,5vw,74px);
-      font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:clamp(96px,13vw,196px); line-height:0.8; letter-spacing:-0.05em;
-      color:transparent; -webkit-text-stroke:1px rgba(240,169,48,0.085); pointer-events:none; }
-    main section[data-n]::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; opacity:0.55;
-      background:repeating-linear-gradient(90deg, rgba(240,169,48,0.26) 0 9px, transparent 9px 22px); animation:dashRun 7s linear infinite; }
-    @keyframes dashRun { to { background-position:22px 0; } }
-    .crd::after { content:''; position:absolute; top:11px; right:11px; width:11px; height:11px;
-      border-top:1px solid rgba(240,169,48,0.55); border-right:1px solid rgba(240,169,48,0.55);
-      opacity:0; transform:translate(-5px,5px); transition:opacity 0.3s, transform 0.35s cubic-bezier(0.16,0.84,0.3,1); pointer-events:none; }
-    .crd:hover::after { opacity:1; transform:none; }
-    .navlink.act::before { content:''; position:absolute; left:50%; bottom:-6px; width:4px; height:4px; border-radius:50%;
-      background:#f0a930; animation:dotIn 0.4s cubic-bezier(0.16,0.84,0.3,1) forwards; }
-    @keyframes dotIn { from { opacity:0; transform:translateX(-50%) translateY(-5px); } to { opacity:1; transform:translateX(-50%) translateY(0); } }
-    .pv { position:relative; width:100%; height:168px; overflow:hidden; border-radius:9px; border:1px solid #262a31; background:#f4f4f5; }
-    .pv img { transition:transform 0.7s cubic-bezier(0.16,0.84,0.3,1); }
-    .crd:hover .pv img { transform:scale(1.05); }
-    .pvNone { display:grid; place-items:center; width:100%; height:168px; border-radius:9px; border:1px solid #262a31;
-      background:repeating-linear-gradient(135deg, #14161a 0 11px, #171a1f 11px 22px); }
-    .crd { transform-style:preserve-3d; }
-    .crd:hover { transform:translateY(-6px) perspective(1100px) rotateX(var(--ty,0deg)) rotateY(var(--tx,0deg)); border-color:#3c4046; box-shadow:0 22px 54px rgba(0,0,0,0.55), 0 0 0 1px rgba(240,169,48,0.09); }
-    .crd img { transition:transform 0.75s cubic-bezier(0.16,0.84,0.3,1); }
-    .crd:hover img { transform:scale(1.045); }
-    .chip { transition:border-color 0.25s, color 0.25s, background 0.25s, transform 0.25s; }
-    .chip:hover { border-color:rgba(240,169,48,0.5); color:#f0a930; transform:translateY(-2px); }
-    .b1, .b2 { position:relative; overflow:hidden; }
-    .b1::after, .b2::after { content:''; position:absolute; inset:0; background:linear-gradient(105deg,transparent 38%,rgba(255,255,255,0.22) 50%,transparent 62%); transform:translateX(-120%); transition:transform 0.6s cubic-bezier(0.3,0.7,0.3,1); }
-    .b1:hover::after, .b2:hover::after { transform:translateX(120%); }
-    .navlink { position:relative; }
-    #heroPhoto { transition:transform 0.9s cubic-bezier(0.16,0.84,0.3,1); }
-    .tdot { transition:transform 0.5s cubic-bezier(0.16,0.84,0.3,1), box-shadow 0.5s; }
-    .rv.on .tdot { animation:pulse 2.8s ease-in-out infinite; }
-    @keyframes pulse { 0%,100% { box-shadow:0 0 0 4px rgba(240,169,48,0.14); } 50% { box-shadow:0 0 0 7px rgba(240,169,48,0.05); } }
-    html.canmotion .stg > * { opacity:0; }
-    html.canmotion .stg.on > * { animation:rise 0.7s cubic-bezier(0.16,0.84,0.3,1) forwards; }
-    html.canmotion .stg.on > *:nth-child(2) { animation-delay:0.09s; }
-    html.canmotion .stg.on > *:nth-child(3) { animation-delay:0.18s; }
-    html.canmotion .stg.on > *:nth-child(4) { animation-delay:0.27s; }
-    html.canmotion .stg.on > *:nth-child(5) { animation-delay:0.36s; }
-    html.canmotion .stg.on > *:nth-child(6) { animation-delay:0.45s; }
+    .c { background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:clamp(20px,2.4vw,32px); position:relative; overflow:hidden; }
+    .c.hov { transition:border-color .3s, transform .4s cubic-bezier(.16,.84,.3,1); }
+    .c.hov:hover { border-color:var(--line2); transform:translateY(-3px); }
+    .grid { display:grid; gap:14px; }
+
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:46px; padding:0 22px; border-radius:12px; font-family:'Inter Tight',sans-serif; font-weight:600; font-size:15px; transition:background .25s, border-color .25s, transform .25s; white-space:nowrap; }
+    .btn.p { background:var(--acc); color:#09090b; }
+    .btn.p:hover { background:var(--acc2); transform:translateY(-1px); }
+    .btn.s { border:1px solid var(--line2); color:var(--tx); background:var(--card2); }
+    .btn.s:hover { border-color:var(--acc); transform:translateY(-1px); }
+    .chip { display:inline-flex; align-items:center; height:30px; padding:0 12px; border-radius:999px; border:1px solid var(--line2); background:var(--card2); font-size:13px; color:#d4d4d8; white-space:nowrap; }
+    .dot { width:8px; height:8px; border-radius:50%; background:#22c55e; box-shadow:0 0 0 4px rgba(34,197,94,.15); flex:none; }
+
+    .nav a { font-size:14px; color:var(--mut); padding:8px 12px; border-radius:10px; transition:color .2s, background .2s; }
+    .nav a:hover { color:var(--tx); background:var(--card2); }
+
+    .bento { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:14px; }
+    .name { font-family:'Inter Tight',sans-serif; font-weight:700; letter-spacing:-0.045em; line-height:.92; margin:0; font-size:clamp(40px,6.2vw,88px); }
+    .name .sf { color:var(--acc); font-size:1.06em; letter-spacing:-0.02em; }
+    .ph { padding:0; min-height:420px; }
+    .ph img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 30%; }
+    .ph::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 50%, rgba(9,9,11,.9)); }
+    .ph .cap { position:absolute; left:20px; right:20px; bottom:18px; z-index:1; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+    .num { font-family:'Inter Tight',sans-serif; font-weight:600; font-size:clamp(34px,3.4vw,48px); letter-spacing:-0.04em; line-height:1; }
+    .num small { font-size:.45em; color:var(--acc); margin-left:3px; letter-spacing:0; }
+
+    .sh { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; align-items:end; margin:0 0 24px; }
+    .sh h2 { font-family:'Inter Tight',sans-serif; font-weight:600; font-size:clamp(34px,4.4vw,60px); letter-spacing:-0.045em; line-height:1; margin:10px 0 0; }
+    .sh h2 .sf { color:var(--acc); }
+    .sh p { margin:0; color:var(--mut); font-size:16px; line-height:1.6; max-width:46ch; justify-self:end; }
+    section.s { padding-top:clamp(72px,9vw,128px); scroll-margin-top:80px; }
+
+    .pimg { border-radius:14px; overflow:hidden; background:#f4f4f5; border:1px solid var(--line); aspect-ratio:16/10; }
+    .pimg img { width:100%; height:100%; display:block; transition:transform .8s cubic-bezier(.16,.84,.3,1); }
+    .c.hov:hover .pimg img { transform:scale(1.035); }
+    .pt { font-family:'Inter Tight',sans-serif; font-weight:600; letter-spacing:-0.03em; line-height:1.1; margin:0; }
+    .link { display:inline-flex; align-items:center; gap:6px; font-size:14px; font-weight:500; color:var(--acc); }
+    .link:hover { color:var(--acc2); }
+
+    .xp { display:grid; grid-template-columns:44px minmax(0,1fr) auto; gap:16px; align-items:start; padding:22px 0; border-top:1px solid var(--line); }
+    .xp:first-child { border-top:0; padding-top:4px; }
+    .xp .lg { width:44px; height:44px; border-radius:12px; background:#f4f4f5; padding:4px; object-fit:contain; }
+    .xp h3 { font-family:'Inter Tight',sans-serif; font-weight:600; font-size:19px; letter-spacing:-0.02em; margin:0; }
+    .xp ul { margin:10px 0 0; padding-left:18px; color:#c4c4cc; font-size:15px; line-height:1.6; display:grid; gap:4px; }
+    .now { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:#09090b; background:var(--acc); padding:3px 8px; border-radius:6px; margin-left:8px; vertical-align:2px; white-space:nowrap; }
+
+    .md { display:grid; gap:12px; padding:12px; align-content:start; }
+    .md .cv { aspect-ratio:4/3; border-radius:12px; overflow:hidden; background:#f4f4f5; }
+    .md .cv img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
+    .md strong { font-family:'Inter Tight',sans-serif; font-weight:600; font-size:16px; letter-spacing:-0.01em; padding:0 4px; }
+    .md .mono { padding:0 4px; }
+
+    .mq { overflow:hidden; border-block:1px solid var(--line); mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+    .mqT { display:flex; gap:10px; width:max-content; padding:14px 0; animation:mq 44s linear infinite; }
+    @keyframes mq { to { transform:translateX(-50%); } }
+
+    #glow { position:fixed; z-index:0; pointer-events:none; width:900px; height:900px; right:-300px; top:-420px; border-radius:50%; background:radial-gradient(circle, rgba(240,169,48,.12), transparent 62%); }
+    #gridbg { position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+      background-image:linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size:64px 64px; mask-image:radial-gradient(ellipse 80% 60% at 50% 0%, #000, transparent 80%); }
+
+
+    /* reveal + count-up (added only when JS runs and motion is allowed) */
+    html.canmotion .rv { opacity:0; transform:translateY(22px); transition:opacity .7s cubic-bezier(.16,.84,.3,1), transform .7s cubic-bezier(.16,.84,.3,1); transition-delay:var(--d,0s); }
+    html.canmotion .rv.in { opacity:1; transform:none; }
+    .pimg video { width:100%; height:100%; object-fit:cover; display:block; }
+    .dbtn { display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 14px; border-radius:10px; border:1px solid rgba(240,169,48,.4); background:rgba(240,169,48,.08); color:var(--acc); font:600 14px 'Inter Tight',sans-serif; cursor:pointer; transition:background .2s, border-color .2s; }
+    .dbtn:hover { background:rgba(240,169,48,.16); border-color:var(--acc); }
+    .modalBg { position:fixed; inset:0; z-index:100; background:rgba(5,5,7,.78); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); display:grid; place-items:center; padding:clamp(10px,3vw,32px); }
+    .modal { width:min(960px,100%); max-height:calc(100vh - 40px); overflow:auto; background:#111113; border:1px solid var(--line2); border-radius:24px; padding:clamp(20px,3vw,36px); display:grid; gap:22px; box-shadow:0 40px 120px rgba(0,0,0,.6); }
+    .gal { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; }
+    .gal img.fCon { object-fit:contain; } .gal img.fTop { object-position:top; }
+    .gal img { width:100%; aspect-ratio:16/10; object-fit:cover; border-radius:12px; border:1px solid var(--line); background:#f4f4f5; display:block; }
+    .pbr { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .pbr > div { background:var(--card2); border:1px solid var(--line); border-radius:16px; padding:18px; display:grid; gap:10px; align-content:start; }
+    .pbr p, .pbr ul { margin:0; color:#d4d4d8; font-size:15px; line-height:1.6; }
+    .pbr ul { padding-left:18px; display:grid; gap:4px; }
+    .xbtn { width:40px; height:40px; border-radius:12px; border:1px solid var(--line2); background:var(--card2); color:var(--tx); display:grid; place-items:center; cursor:pointer; flex:none; }
+    .xbtn:hover { border-color:var(--acc); }
+    .copyb { cursor:pointer; font:inherit; }
+    @media (max-width: 760px) { .pbr { grid-template-columns:minmax(0,1fr); } }
+
+    #pcb { position:fixed; inset:0; z-index:0; pointer-events:none; mask-image:radial-gradient(ellipse 75% 70% at 50% 45%, transparent 28%, #000 80%); -webkit-mask-image:radial-gradient(ellipse 75% 70% at 50% 45%, transparent 28%, #000 80%); }
+    #pcb svg { width:100%; height:100%; display:block; }
+    #pcb .tr { fill:none; stroke:#4a3f2c; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; opacity:.8; }
+    #pcb .ic rect, #pcb .ic path { fill:none; stroke:#3a3226; stroke-width:1.5; opacity:.6; }
+    #pcb .via { fill:#09090b; stroke:#5a4a2c; stroke-width:2; }
+    #pcb .sg { fill:none; stroke:#f0a930; stroke-width:2.2; stroke-linecap:round; stroke-dasharray:60 940; stroke-dashoffset:1000; opacity:.75; filter:drop-shadow(0 0 4px rgba(240,169,48,.7)); animation:sig 7s linear infinite; }
+    #pcb .s1 { animation-duration:9s; animation-delay:-3s; }
+    #pcb .s2 { animation-duration:11s; animation-delay:-6s; }
+    #pcb .s3 { animation-duration:8s; animation-delay:-1.5s; }
+    @keyframes sig { to { stroke-dashoffset:0; } }
+    #gridbg { background-image:radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.2px) !important; background-size:24px 24px !important; opacity:.6 !important; }
+
+    #pcbGlow { position:fixed; inset:0; z-index:0; pointer-events:none; opacity:0; transition:opacity .4s;
+      mask-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%), #000 0%, transparent 70%);
+      -webkit-mask-image:radial-gradient(260px circle at var(--mx,50%) var(--my,50%), #000 0%, transparent 70%); }
+    #pcbGlow.on { opacity:1; }
+    #pcbGlow svg { width:100%; height:100%; display:block; }
+    #pcbGlow .tr, #pcbGlow .ic rect, #pcbGlow .ic path { fill:none; stroke:#f0a930; opacity:.55; }
+    #pcbGlow .via { fill:#09090b; stroke:#f0a930; stroke-width:2; }
+    #pcbGlow .sg { display:none; }
+
+    /* GitHub */
+    .repo { display:grid; gap:10px; align-content:start; padding:20px; }
+    .repo strong { font-family:'Inter Tight',sans-serif; font-weight:600; font-size:17px; letter-spacing:-0.01em; overflow-wrap:anywhere; }
+    .repo .gh { width:36px; height:36px; border-radius:10px; display:grid; place-items:center; background:var(--card2); border:1px solid var(--line2); color:var(--acc); }
+
+    /* Recruiter quick view */
+    .qv { width:min(760px,100%); }
+    .qgrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+    .qgrid > div { background:var(--card2); border:1px solid var(--line); border-radius:16px; padding:18px; display:grid; gap:8px; align-content:start; }
+    .qgrid ul { margin:0; padding-left:18px; color:#d4d4d8; font-size:15px; line-height:1.6; }
+    @media (max-width: 640px) { .qgrid { grid-template-columns:minmax(0,1fr); } }
+
+    /* Live delta robot */
+    .demo { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(0,1fr); gap:14px; }
+    .stage { padding:0 !important; min-height:460px; background:radial-gradient(ellipse 80% 60% at 50% 30%, rgba(240,169,48,.08), transparent 70%), #0c0c0e; }
+    .stage canvas { position:absolute; inset:0; width:100%; height:100%; display:block; touch-action:none; cursor:crosshair; }
+    .hud { position:absolute; left:16px; top:14px; right:16px; display:flex; justify-content:space-between; gap:10px; pointer-events:none; flex-wrap:wrap; }
+    .tag2 { display:inline-flex; align-items:center; gap:8px; height:28px; padding:0 10px; border-radius:999px; background:rgba(9,9,11,.7); border:1px solid var(--line2); font:500 12px 'JetBrains Mono',monospace; letter-spacing:.04em; color:#d4d4d8; }
+    .tag2 i { width:7px; height:7px; border-radius:50%; background:#22c55e; box-shadow:0 0 8px #22c55e; }
+    .rd { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+    .rd > div { background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:12px; display:grid; gap:4px; }
+    .rd b { font:600 22px 'JetBrains Mono',monospace; color:var(--tx); font-variant-numeric:tabular-nums; }
+    .eq { font:500 13px/1.7 'JetBrains Mono',monospace; color:#a1a1aa; background:var(--card2); border:1px solid var(--line); border-radius:12px; padding:14px; overflow-x:auto; white-space:nowrap; }
+    .eq em { color:var(--acc); font-style:normal; }
+    /* Journey */
+    .tl { position:relative; display:grid; gap:14px; padding-left:34px; }
+    .tl::before { content:""; position:absolute; left:11px; top:8px; bottom:8px; width:2px; background:linear-gradient(var(--acc), rgba(240,169,48,.08)); border-radius:2px; }
+    .tli { position:relative; }
+    .tli::before { content:""; position:absolute; left:-29px; top:26px; width:12px; height:12px; border-radius:50%; background:#09090b; border:2px solid var(--acc); box-shadow:0 0 0 4px rgba(240,169,48,.12); }
+    .tli .yr { font:600 28px 'Inter Tight',sans-serif; letter-spacing:-0.03em; color:var(--acc); }
+    .tli ul { margin:8px 0 0; padding-left:18px; color:#d4d4d8; font-size:15px; line-height:1.65; display:grid; gap:2px; }
+    .tlrow { display:grid; grid-template-columns:110px minmax(0,1fr); gap:18px; align-items:start; }
+    /* Heading */
+    .aims { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .aim { background:var(--card2); border:1px solid var(--line); border-radius:16px; padding:18px; display:grid; gap:8px; align-content:start; }
+    .aim strong { font-family:'Inter Tight',sans-serif; font-size:17px; }
+    .aim span { color:var(--mut); font-size:14px; line-height:1.55; }
+    @media (max-width: 980px) { .demo { grid-template-columns:minmax(0,1fr); } .aims { grid-template-columns:minmax(0,1fr); } }
+    @media (max-width: 600px) { .stage { min-height:360px; } .tlrow { grid-template-columns:minmax(0,1fr); gap:4px; } .rd b { font-size:18px; } }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior:auto; }
-      html.canmotion .rv, html.canmotion .stg > * { opacity:1 !important; animation:none !important; }
-      .amb, #amb2, #grid, #bgfx, #radar, #floor { display:none; }
-      .kick::after { transform:scaleX(1) !important; transition:none !important; }
-      html.canmotion .h2 { clip-path:none !important; }
-      html.canmotion .nm { background:none; color:#f4f4f5; animation:none; }
-      #featImg { animation:none; }
-      main section[data-n]::before { animation:none; }
-      .rv.on .tdot { animation:none; }
+      .mqT { animation:none; }
+      #pcb .sg { animation:none; stroke-dasharray:none; opacity:.12; filter:none; }
+      html.canmotion .rv { opacity:1; transform:none; transition:none; }
+      .c.hov, .c.hov:hover, .btn, .pimg img { transition:none; transform:none; }
     }
-    @media (max-width: 860px) {
-      .navwrap { display: none !important; }
-      .heroGrid { grid-template-columns: 1fr !important; }
-      .aboutGrid { grid-template-columns: 1fr !important; }
-      .featGrid { grid-template-columns: 1fr !important; }
-      .contactGrid { grid-template-columns: 1fr !important; }
+    @media (max-width: 980px) {
+      .bento > * { grid-column: span 6 !important; }
+      .bento > .full-md { grid-column: span 12 !important; }
+      .sh { grid-template-columns:minmax(0,1fr); }
+      .sh p { justify-self:start; }
+      .two, .three { grid-template-columns:minmax(0,1fr) !important; }
+      .four { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+      .nav { display:none !important; }
+    }
+    @media (max-width: 600px) {
+      .bento > * { grid-column: span 12 !important; }
+      .bento > .st { grid-column: span 6 !important; padding:18px; }
+      .xp { grid-template-columns:44px minmax(0,1fr); }
+      .xp .when { grid-column:2; }
+      .ph { min-height:380px; }
+      .brand { display:none; }
     }
   </style>
 </helmet>
 
-<div style="min-height:100vh;position:relative;">
-
-  <div id="prog"></div>
-  <div class="amb" id="amb"></div>
-  <div id="amb2"></div>
-  <div id="radar"></div>
-  <div id="floor"></div>
-  <div id="grid"></div>
-  <div id="bgfx">
-    <div id="sweep"></div>
-    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <path class="trace" d="M-40 140 H320 l60 60 H700 l70 -70 H1180 l60 60 H1480"></path>
-      <path class="trace t2" d="M-40 380 H180 l80 -80 H620 l60 60 H980 l90 90 H1480"></path>
-      <path class="trace t3" d="M-40 620 H420 l70 70 H820 l60 -60 H1240 l80 80 H1480"></path>
-      <path class="trace t4" d="M180 940 V680 l70 -70 V320 l80 -80 V-40"></path>
-      <path class="trace t2" d="M1120 940 V700 l-70 -70 V300 l70 -70 V-40"></path>
-      <circle class="pad" cx="320" cy="140" r="3"></circle>
-      <circle class="pad p2" cx="700" cy="200" r="3"></circle>
-      <circle class="pad p3" cx="1180" cy="130" r="3"></circle>
-      <circle class="pad p4" cx="620" cy="300" r="3"></circle>
-      <circle class="pad p2" cx="980" cy="360" r="3"></circle>
-      <circle class="pad p3" cx="420" cy="620" r="3"></circle>
-      <circle class="pad" cx="820" cy="690" r="3"></circle>
-      <circle class="pad p4" cx="1240" cy="630" r="3"></circle>
+<div style="position:relative;min-height:100vh;overflow:hidden;">
+  <div id="glow" aria-hidden="true"></div>
+  <div id="gridbg" aria-hidden="true"></div>
+  <div id="pcb" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <path class="tr" d="M-20 120 H260 l40 40 H520 l30 -30 H760"/>
+      <path class="tr" d="M-20 210 H140 l60 60 V420 l40 40 H330"/>
+      <path class="tr" d="M1460 90 H1180 l-40 40 H960 l-30 30 V300"/>
+      <path class="tr" d="M1460 260 H1300 l-50 50 V470 l-40 40 H1080"/>
+      <path class="tr" d="M1460 560 H1240 l-60 -60 H1050"/>
+      <path class="tr" d="M-20 640 H180 l50 -50 H420 l40 40 H600"/>
+      <path class="tr" d="M-20 780 H330 l40 -40 H640 l60 60 H900 l40 -40 H1160"/>
+      <path class="tr" d="M1460 720 H1330 l-40 40 V920"/>
+      <path class="tr" d="M380 -20 V60 l40 40 H560"/>
+      <path class="tr" d="M1040 -20 V40 l-40 40 H860"/>
+      <path class="tr" d="M120 920 V830 l40 -40 H260"/>
+      <path class="tr" d="M820 920 V860 l50 -50 H1010"/>
+      <g class="ic"><rect x="1180" y="380" width="70" height="70" rx="6"/><path d="M1190 380 v-10 M1205 380 v-10 M1220 380 v-10 M1235 380 v-10 M1190 450 v10 M1205 450 v10 M1220 450 v10 M1235 450 v10 M1180 392 h-10 M1180 408 h-10 M1180 424 h-10 M1180 440 h-10 M1250 392 h10 M1250 408 h10 M1250 424 h10 M1250 440 h10"/></g>
+      <g class="ic"><rect x="150" y="330" width="56" height="56" rx="5"/><path d="M160 330 v-9 M174 330 v-9 M188 330 v-9 M160 386 v9 M174 386 v9 M188 386 v9"/></g>
+      <g class="ic"><rect x="660" y="40" width="44" height="28" rx="4"/></g>
+      <g class="ic"><rect x="470" y="690" width="44" height="28" rx="4"/></g>
+      <path class="sg s0" pathLength="1000" d="M-20 120 H260 l40 40 H520 l30 -30 H760"/>
+      <path class="sg s1" pathLength="1000" d="M-20 210 H140 l60 60 V420 l40 40 H330"/>
+      <path class="sg s2" pathLength="1000" d="M1460 90 H1180 l-40 40 H960 l-30 30 V300"/>
+      <path class="sg s3" pathLength="1000" d="M1460 260 H1300 l-50 50 V470 l-40 40 H1080"/>
+      <path class="sg s0" pathLength="1000" d="M1460 560 H1240 l-60 -60 H1050"/>
+      <path class="sg s1" pathLength="1000" d="M-20 640 H180 l50 -50 H420 l40 40 H600"/>
+      <path class="sg s2" pathLength="1000" d="M-20 780 H330 l40 -40 H640 l60 60 H900 l40 -40 H1160"/>
+      <path class="sg s3" pathLength="1000" d="M1460 720 H1330 l-40 40 V920"/>
+      <path class="sg s0" pathLength="1000" d="M380 -20 V60 l40 40 H560"/>
+      <path class="sg s1" pathLength="1000" d="M1040 -20 V40 l-40 40 H860"/>
+      <path class="sg s2" pathLength="1000" d="M120 920 V830 l40 -40 H260"/>
+      <path class="sg s3" pathLength="1000" d="M820 920 V860 l50 -50 H1010"/>
+      <circle class="via" cx="760" cy="130" r="5"/>
+      <circle class="via" cx="330" cy="460" r="5"/>
+      <circle class="via" cx="930" cy="300" r="5"/>
+      <circle class="via" cx="1080" cy="510" r="5"/>
+      <circle class="via" cx="1050" cy="500" r="5"/>
+      <circle class="via" cx="600" cy="630" r="5"/>
+      <circle class="via" cx="1160" cy="760" r="5"/>
+      <circle class="via" cx="1290" cy="920" r="5"/>
+      <circle class="via" cx="560" cy="100" r="5"/>
+      <circle class="via" cx="860" cy="80" r="5"/>
+      <circle class="via" cx="260" cy="790" r="5"/>
+      <circle class="via" cx="1010" cy="810" r="5"/>
+      <circle class="via" cx="260" cy="120" r="5"/>
+      <circle class="via" cx="520" cy="160" r="5"/>
+      <circle class="via" cx="140" cy="210" r="5"/>
+      <circle class="via" cx="1180" cy="90" r="5"/>
+      <circle class="via" cx="1300" cy="260" r="5"/>
+      <circle class="via" cx="420" cy="590" r="5"/>
+      <circle class="via" cx="640" cy="740" r="5"/>
+      <circle class="via" cx="900" cy="800" r="5"/>
+    </svg>
+  </div>
+  <div id="pcbGlow" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <path class="tr" d="M-20 120 H260 l40 40 H520 l30 -30 H760"/>
+      <path class="tr" d="M-20 210 H140 l60 60 V420 l40 40 H330"/>
+      <path class="tr" d="M1460 90 H1180 l-40 40 H960 l-30 30 V300"/>
+      <path class="tr" d="M1460 260 H1300 l-50 50 V470 l-40 40 H1080"/>
+      <path class="tr" d="M1460 560 H1240 l-60 -60 H1050"/>
+      <path class="tr" d="M-20 640 H180 l50 -50 H420 l40 40 H600"/>
+      <path class="tr" d="M-20 780 H330 l40 -40 H640 l60 60 H900 l40 -40 H1160"/>
+      <path class="tr" d="M1460 720 H1330 l-40 40 V920"/>
+      <path class="tr" d="M380 -20 V60 l40 40 H560"/>
+      <path class="tr" d="M1040 -20 V40 l-40 40 H860"/>
+      <path class="tr" d="M120 920 V830 l40 -40 H260"/>
+      <path class="tr" d="M820 920 V860 l50 -50 H1010"/>
+      <g class="ic"><rect x="1180" y="380" width="70" height="70" rx="6"/><path d="M1190 380 v-10 M1205 380 v-10 M1220 380 v-10 M1235 380 v-10 M1190 450 v10 M1205 450 v10 M1220 450 v10 M1235 450 v10 M1180 392 h-10 M1180 408 h-10 M1180 424 h-10 M1180 440 h-10 M1250 392 h10 M1250 408 h10 M1250 424 h10 M1250 440 h10"/></g>
+      <g class="ic"><rect x="150" y="330" width="56" height="56" rx="5"/><path d="M160 330 v-9 M174 330 v-9 M188 330 v-9 M160 386 v9 M174 386 v9 M188 386 v9"/></g>
+      <g class="ic"><rect x="660" y="40" width="44" height="28" rx="4"/></g>
+      <g class="ic"><rect x="470" y="690" width="44" height="28" rx="4"/></g>
+      <path class="sg s0" pathLength="1000" d="M-20 120 H260 l40 40 H520 l30 -30 H760"/>
+      <path class="sg s1" pathLength="1000" d="M-20 210 H140 l60 60 V420 l40 40 H330"/>
+      <path class="sg s2" pathLength="1000" d="M1460 90 H1180 l-40 40 H960 l-30 30 V300"/>
+      <path class="sg s3" pathLength="1000" d="M1460 260 H1300 l-50 50 V470 l-40 40 H1080"/>
+      <path class="sg s0" pathLength="1000" d="M1460 560 H1240 l-60 -60 H1050"/>
+      <path class="sg s1" pathLength="1000" d="M-20 640 H180 l50 -50 H420 l40 40 H600"/>
+      <path class="sg s2" pathLength="1000" d="M-20 780 H330 l40 -40 H640 l60 60 H900 l40 -40 H1160"/>
+      <path class="sg s3" pathLength="1000" d="M1460 720 H1330 l-40 40 V920"/>
+      <path class="sg s0" pathLength="1000" d="M380 -20 V60 l40 40 H560"/>
+      <path class="sg s1" pathLength="1000" d="M1040 -20 V40 l-40 40 H860"/>
+      <path class="sg s2" pathLength="1000" d="M120 920 V830 l40 -40 H260"/>
+      <path class="sg s3" pathLength="1000" d="M820 920 V860 l50 -50 H1010"/>
+      <circle class="via" cx="760" cy="130" r="5"/>
+      <circle class="via" cx="330" cy="460" r="5"/>
+      <circle class="via" cx="930" cy="300" r="5"/>
+      <circle class="via" cx="1080" cy="510" r="5"/>
+      <circle class="via" cx="1050" cy="500" r="5"/>
+      <circle class="via" cx="600" cy="630" r="5"/>
+      <circle class="via" cx="1160" cy="760" r="5"/>
+      <circle class="via" cx="1290" cy="920" r="5"/>
+      <circle class="via" cx="560" cy="100" r="5"/>
+      <circle class="via" cx="860" cy="80" r="5"/>
+      <circle class="via" cx="260" cy="790" r="5"/>
+      <circle class="via" cx="1010" cy="810" r="5"/>
+      <circle class="via" cx="260" cy="120" r="5"/>
+      <circle class="via" cx="520" cy="160" r="5"/>
+      <circle class="via" cx="140" cy="210" r="5"/>
+      <circle class="via" cx="1180" cy="90" r="5"/>
+      <circle class="via" cx="1300" cy="260" r="5"/>
+      <circle class="via" cx="420" cy="590" r="5"/>
+      <circle class="via" cx="640" cy="740" r="5"/>
+      <circle class="via" cx="900" cy="800" r="5"/>
     </svg>
   </div>
 
-  <header id="hdr" style="position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(13,14,16,0.82);border-bottom:1px solid #1c1f24;">
-    <div class="hdrIn" style="max-width:1180px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:24px;">
-      <a href="#top" style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;letter-spacing:0.02em;color:#f4f4f5;">UY Monyrotanak Sambath</a>
-      <nav class="navwrap" style="display:flex;gap:26px;align-items:center;">
-        <a href="#about" class="navlink" data-nav="about">About</a>
-        <a href="#education" class="navlink" data-nav="education">Education</a>
-        <a href="#experience" class="navlink" data-nav="experience">Experience</a>
-        <a href="#work" class="navlink" data-nav="work">Work</a>
-        <a href="#media" class="navlink" data-nav="media">Media</a>
-        <a href="#contact" class="navlink" data-nav="contact">Contact</a>
+  <header style="position:sticky;top:0;z-index:50;background:rgba(9,9,11,0.7);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid #1b1b20;">
+    <div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px;">
+      <a href="#top" class="hd" style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;letter-spacing:-0.02em;">
+        <span style="display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:#f0a930;color:#09090b;font-size:13px;">US</span><span class="brand">Uy Monyrotanak Sambath</span>
+      </a>
+      <nav class="nav" style="display:flex;gap:2px;">
+        <a href="#demo">Demo</a><a href="#work">Work</a><a href="#experience">Experience</a><a href="#journey">Journey</a><a href="#education">Education</a><a href="#code">Code</a><a href="#media">Media</a><a href="#contact">Contact</a>
       </nav>
-      <a href="assets/docs/resume.pdf" download="" class="b1" style="padding:9px 16px;font-size:13px;">Resume</a>
+      <div style="display:flex;gap:8px;align-items:center;"><button type="button" class="btn s" style="height:38px;padding:0 14px;font-size:14px;cursor:pointer;" onClick="{{ openQuick }}">Quick view</button><a href="assets/docs/resume.pdf" download="" class="btn p" style="height:38px;padding:0 16px;font-size:14px;">Resume</a></div>
     </div>
   </header>
 
-  <div id="vig"></div>
+  <main id="top" style="position:relative;z-index:1;">
 
-  <main id="top" style="max-width:1180px;margin:0 auto;padding:0 32px 120px;position:relative;z-index:1;">
-
-    <section data-screen-label="Hero" style="padding:clamp(56px,9vw,120px) 0 0;">
-      <div class="heroGrid" style="display:grid;grid-template-columns:1.25fr 0.75fr;gap:clamp(32px,5vw,72px);align-items:center;">
-        <div class="rv on stg on" style="display:grid;gap:26px;">
-          <div>
-            <p class="kick">Robotics and Automation Engineer</p>
-            <h1 class="nm" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(44px,6.4vw,84px);line-height:0.95;letter-spacing:-0.04em;margin:0;">UY Monyrotanak<br>Sambath</h1>
+    <!-- HERO -->
+    <section class="wrap" style="padding-top:clamp(24px,3vw,40px);">
+      <div class="bento">
+        <div class="c full-md" style="grid-column:span 8;display:grid;gap:28px;align-content:space-between;min-height:420px;">
+          <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+            <span class="chip" style="gap:10px;"><span class="dot"></span>Embedded Engineer · SAAT R&amp;D Center</span>
+            <span class="mono">Phnom Penh, Cambodia</span>
           </div>
-          <p style="font-size:19px;line-height:1.6;color:#a9acb4;max-width:52ch;margin:0;text-wrap:pretty;">Robotics and Automation Engineering graduate (ECAM LaSalle, 2026). Embedded Engineer at SAAT R&amp;D Center.</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">
-            <a href="#work" class="b1">View Projects</a>
-            <a href="assets/docs/resume.pdf" download="" class="b2">Download Resume</a>
-          </div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <span class="chip">Khmer — Native</span>
-            <span class="chip">English — B2 (IELTS 6.5)</span>
-            <span class="chip">French — Beginner</span>
+          <h1 class="name">Uy Monyrotanak<br><span class="sf">Sambath</span></h1>
+          <div style="display:grid;gap:22px;">
+            <p style="margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.55;color:#c4c4cc;max-width:44ch;">Robotics &amp; Automation Engineer building <span class="sf acc" style="font-size:1.15em;">machines that move</span>, from a blank schematic to a working system.</p>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a href="#work" class="btn p">View projects</a>
+              <a href="#contact" class="btn s">Contact me</a>
+            </div>
           </div>
         </div>
-        <div style="position:relative;border-radius:16px;overflow:hidden;border:1px solid #23262c;">
-          <img id="heroPhoto" src="assets/img/portrait.jpg" alt="UY Monyrotanak Sambath" style="width:100%;height:auto;object-fit:contain;display:block;"/>
+
+        <div class="c ph" style="grid-column:span 4;">
+          <img src="assets/img/portrait.jpg" alt="Uy Monyrotanak Sambath">
+          <div class="cap">
+            <span class="mono" style="color:#f5f4f1;">ECAM LaSalle · 2026</span>
+            <span class="mono acc">Khmer · EN · FR</span>
+          </div>
+        </div>
+
+        <div class="c st" style="grid-column:span 3;display:grid;gap:10px;align-content:space-between;">
+          <span class="mono">Robocon Cambodia 2023</span>
+          <div class="num">1<small>st</small></div>
+          <span style="color:var(--mut);font-size:14px;">Runner Up, national</span>
+        </div>
+        <div class="c st" style="grid-column:span 3;display:grid;gap:10px;align-content:space-between;">
+          <span class="mono">Robocon 2023</span>
+          <div class="num">9<small>th</small></div>
+          <span style="color:var(--mut);font-size:14px;">International ranking</span>
+        </div>
+        <div class="c st" style="grid-column:span 3;display:grid;gap:10px;align-content:space-between;">
+          <span class="mono">IELTS Academic</span>
+          <div class="num">6.5</div>
+          <span style="color:var(--mut);font-size:14px;">CEFR B2 · Dec 2026</span>
+        </div>
+        <div class="c st" style="grid-column:span 3;display:grid;gap:10px;align-content:space-between;">
+          <span class="mono">DC Lab Robotics Club</span>
+          <div class="num">4<small>+ yrs</small></div>
+          <span style="color:var(--mut);font-size:14px;">Since Jun 2022</span>
         </div>
       </div>
     </section>
 
-    <section class="rv" id="about" data-screen-label="About Me" style="padding:clamp(56px,8vw,100px) 0 0;scroll-margin-top:90px;">
-      <div class="crd" style="position:relative;overflow:hidden;padding:clamp(30px,4vw,48px) clamp(28px,4vw,52px);">
-        <div style="position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,#f0a930,rgba(240,169,48,0.05));"></div>
-        <div class="aboutGrid" style="display:grid;grid-template-columns:minmax(150px,0.24fr) 1fr;gap:clamp(28px,5vw,72px);align-items:start;">
-          <div style="display:grid;gap:14px;align-content:start;">
-            <div style="width:34px;height:3px;background:#f0a930;"></div>
-            <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(24px,2.4vw,32px);line-height:1.08;letter-spacing:-0.025em;color:#f4f4f5;margin:0;">About<br>Me</h2>
+    <!-- SKILLS STRIP -->
+    <div class="wrap" style="margin-top:14px;">
+      <div class="mq" role="region" aria-label="Skills">
+        <div class="mqT">
+          <span class="chip">ROS 2</span><span class="chip">Embedded Systems</span><span class="chip">PCB Design</span><span class="chip">KiCAD</span><span class="chip">Altium</span><span class="chip">STM32</span><span class="chip">Computer Vision</span><span class="chip">Kinematics</span><span class="chip">CAN Bus</span><span class="chip">Jetson Orin Nano</span><span class="chip">SolidWorks</span><span class="chip">MATLAB/Simulink</span>
+          <span class="chip" aria-hidden="true">ROS 2</span><span class="chip" aria-hidden="true">Embedded Systems</span><span class="chip" aria-hidden="true">PCB Design</span><span class="chip" aria-hidden="true">KiCAD</span><span class="chip" aria-hidden="true">Altium</span><span class="chip" aria-hidden="true">STM32</span><span class="chip" aria-hidden="true">Computer Vision</span><span class="chip" aria-hidden="true">Kinematics</span><span class="chip" aria-hidden="true">CAN Bus</span><span class="chip" aria-hidden="true">Jetson Orin Nano</span><span class="chip" aria-hidden="true">SolidWorks</span><span class="chip" aria-hidden="true">MATLAB/Simulink</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE DEMO -->
+    <section id="demo" class="wrap s">
+      <div class="sh">
+        <div><span class="mono">01 · Live demo</span><h2>My thesis, <span class="sf">running</span></h2></div>
+        <p>A delta robot sorting parts by colour, driven by the same inverse kinematics I wrote for my ROS 2 thesis. Move your cursor over it to take control.</p>
+      </div>
+      <div class="demo">
+        <div class="c stage">
+          <canvas id="deltaCv" aria-label="Animated delta robot picking and placing coloured blocks. Move the pointer over it to steer the end effector."></canvas>
+          <div class="hud"><span class="tag2"><i></i><span id="ikMode">AUTO · pick and place</span></span><span class="tag2" id="ikCount">Sorted 0</span></div>
+        </div>
+        <div class="c" style="display:grid;gap:14px;align-content:start;">
+          <span class="mono">Joint angles, solved live</span>
+          <div class="rd">
+            <div><span class="mono">Arm 1</span><b id="ikT1">0.0°</b></div>
+            <div><span class="mono">Arm 2</span><b id="ikT2">0.0°</b></div>
+            <div><span class="mono">Arm 3</span><b id="ikT3">0.0°</b></div>
           </div>
-          <div>
-        <p style="font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:clamp(22px,2.1vw,28px);line-height:1.42;letter-spacing:-0.015em;color:#f4f4f5;margin:0 0 20px;text-wrap:pretty;">I am a robotics engineer at heart, happiest with a soldering iron in one hand and a terminal open in the other.</p>
-        <p style="font-size:17px;line-height:1.78;color:#a9acb4;margin:0;max-width:66ch;text-wrap:pretty;">As a Robotics and Automation Engineering graduate of ECAM LaSalle in Phnom Penh, now working as an Embedded Engineer at SAAT R&amp;D Center, I have spent the last few years turning ideas into machines that actually move: a <span style="color:#f0a930;font-weight:500;">vision-guided delta robot</span> that picks objects off a moving conveyor, <span style="color:#f0a930;font-weight:500;">flight-controller boards for drones</span>, and competition robots that took my team to the <span style="color:#f0a930;font-weight:500;">national podium</span>. What I enjoy most is the whole journey, from a blank schematic to a system that works. Away from the bench, I coach and manage esports teams, have taught English to kids, and switch between Khmer, English, and French depending on who is in the room. Right now I am pointing all of it at one goal: robotics and AI that solve real problems, like <span style="color:#f0a930;font-weight:500;">autonomous machines for farming</span>.</p>
-          </div>
+          <span class="mono">End effector (mm)</span>
+          <div class="eq" id="ikXYZ">x 0.0 · y 0.0 · z 0.0</div>
+          <span class="mono">How it works</span>
+          <div class="eq" style="white-space:normal;">rotate the target by <em>φ</em> = 0°, 120°, 240°<br>find the elbow where the arm circle meets the forearm sphere<br><em>θ</em> = atan2(z, y) at that elbow</div>
+          <p style="margin:0;color:var(--mut);font-size:14px;line-height:1.6;">On the real robot, a RealSense D455 on a Jetson Orin Nano finds each part, and the angles go to the motors over CAN bus.</p>
+          <button type="button" class="dbtn" style="justify-self:start;" onClick="{{ openDelta }}">Read the full project</button>
         </div>
       </div>
     </section>
 
-    <section class="rv" id="education" data-screen-label="Education" data-n="01" style="padding:clamp(56px,8vw,104px) 0 0;scroll-margin-top:90px;">
-      <p class="kick">01 — Education</p>
-      <h2 class="h2" style="font-size:clamp(34px,4.6vw,60px);margin-bottom:40px;">Education</h2>
-      <div class="stg" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:22px;">
-        <sc-for list="{{ eduEcam }}" as="ed" hint-placeholder-count="1">
-          <article class="crd" style="padding:30px;display:grid;gap:15px;align-content:start;">
-            <div style="display:flex;justify-content:space-between;gap:16px;align-items:center;">
-              <div style="display:flex;align-items:center;gap:14px;min-width:0;">
-                <div style="width:46px;height:46px;flex:none;border:1px solid #2b2f36;border-radius:10px;background:#f4f4f5;overflow:hidden;padding:5px;">
-                  <img src="assets/logo/ecam-lasalle.png" alt="ECAM LaSalle" style="width:100%;height:100%;object-fit:contain;display:block;">
-                </div>
-                <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;color:#6f737b;line-height:1.4;">{{ ed.institution }}</div>
-              </div>
-              <div style="font-size:13px;color:#f0a930;flex:none;">{{ ed.period }}</div>
-            </div>
-            <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:23px;line-height:1.2;letter-spacing:-0.025em;margin:0;">{{ ed.program }}</h3>
-            <ul style="margin:2px 0 0;padding-left:19px;display:grid;gap:7px;font-size:15px;line-height:1.6;color:#a9acb4;">
-              <sc-for list="{{ ed.bullets }}" as="b" hint-placeholder-count="3">
-                <li>{{ b }}</li>
-              </sc-for>
-            </ul>
-            <div style="display:flex;flex-wrap:wrap;gap:7px;">
-              <sc-for list="{{ ed.tags }}" as="t" hint-placeholder-count="2">
-                <span class="chip">{{ t }}</span>
-              </sc-for>
-            </div>
+    <!-- ABOUT -->
+    <section id="about" class="wrap s">
+      <div class="sh">
+        <div><span class="mono">02 · About</span><h2>Hands on the <span class="sf">bench</span></h2></div>
+        <p>Happiest with a soldering iron in one hand and a terminal open in the other.</p>
+      </div>
+      <div class="grid two" style="grid-template-columns:minmax(0,2fr) minmax(0,1fr);">
+        <div class="c">
+          <p style="margin:0;font-size:17px;line-height:1.75;color:#d4d4d8;">A Robotics and Automation Engineering graduate of ECAM LaSalle in Phnom Penh, now an Embedded Engineer at SAAT R&amp;D Center. I build machines that actually move: a vision guided delta robot that picks objects off a moving conveyor, flight controller boards for drones, and competition robots that took my team to the national podium.</p>
+          <p style="margin:16px 0 0;font-size:17px;line-height:1.75;color:#a1a1aa;">Away from the bench, I coach esports teams and have taught English to kids. My goal: robotics and AI that solve real problems, like autonomous machines for farming.</p>
+        </div>
+        <div class="c" style="display:grid;gap:16px;align-content:start;">
+          <span class="mono">Languages</span>
+          <div style="display:grid;gap:10px;font-size:15px;">
+            <div style="display:flex;justify-content:space-between;gap:10px;"><span>Khmer</span><span style="color:var(--mut);">Native</span></div>
+            <div style="display:flex;justify-content:space-between;gap:10px;"><span>English</span><span style="color:var(--mut);">B2 · IELTS 6.5</span></div>
+            <div style="display:flex;justify-content:space-between;gap:10px;"><span>French</span><span style="color:var(--mut);">Beginner</span></div>
+          </div>
+          <span class="mono" style="margin-top:8px;">Based in</span>
+          <span style="font-size:15px;">Phnom Penh, Cambodia</span>
+        </div>
+      </div>
+
+      <div class="c" style="margin-top:14px;display:grid;gap:16px;">
+        <span class="mono acc">Where I'm heading</span>
+        <div class="aims">
+          <div class="aim"><strong>Robots for Cambodian farms</strong><span>Affordable autonomous machines that take on repetitive field work. The reason I chose robotics.</span></div>
+          <div class="aim"><strong>AI at the edge</strong><span>Vision models running on embedded hardware, as on the Jetson Orin Nano in my thesis.</span></div>
+          <div class="aim"><strong>Sharing what I learn</strong><span>Coaching, teaching and helping younger students at DC Lab build their first robots.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORK -->
+    <section id="work" class="wrap s">
+      <div class="sh">
+        <div><span class="mono">03 · Work</span><h2>Selected <span class="sf">projects</span></h2></div>
+        <p>Robotics, embedded hardware and competition builds, with the documents behind them.</p>
+      </div>
+      <div class="grid">
+        <article class="c hov two" style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:center;">
+          <div class="pimg"><video id="deltaVid" src="assets/img/delta-robot.mp4" poster="assets/img/delta-robot-poster.jpg" muted="" loop="" playsinline="" preload="metadata" aria-label="Vision based delta robot picking objects"></video></div>
+          <div style="display:grid;gap:14px;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;"><span class="now" style="margin:0;">Featured</span><span class="mono">ECAM LaSalle · Thesis · 2026</span></div>
+            <h3 class="pt" style="font-size:clamp(24px,2.6vw,34px);">Vision Based Delta Robot Pick and Place System <span class="sf acc">(ROS 2)</span></h3>
+            <p style="margin:0;color:#a1a1aa;font-size:16px;line-height:1.65;">Forward/inverse kinematics, ROS 2 motor control over CAN bus, and camera based object detection with a RealSense D455 on Jetson Orin Nano.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;"><span class="chip">ROS 2</span><span class="chip">CAN Bus</span><span class="chip">RealSense D455</span><span class="chip">Jetson Orin Nano</span></div>
+            <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;"><button type="button" class="dbtn" onClick="{{ openDelta }}">View details</button><a class="link" href="assets/docs/thesis.pdf" target="_blank" rel="noopener">Read thesis ↗</a><a class="link" href="assets/docs/thesis-defense-slides.pdf" target="_blank" rel="noopener">Defense slides ↗</a></div>
+          </div>
+        </article>
+        <div class="grid two" style="grid-template-columns:repeat(2,minmax(0,1fr));">
+          <article class="c hov" style="display:grid;gap:16px;align-content:start;">
+            <div class="pimg"><img src="assets/img/drone-pcb.jpg" alt="Multilayer drone flight controller PCB" style="object-fit:contain;"></div>
+            <span class="mono">UAVx Co., Ltd · Internship · 2024</span>
+            <h3 class="pt" style="font-size:22px;">Multilayer PCB Design for Drones</h3>
+            <p style="margin:0;color:#a1a1aa;font-size:15px;line-height:1.65;">Schematic and PCB layout for a drone flight controller stack (STM32F405RGTx, BMI088, BMP388, nRF51x22, RFX2411N), covering signal/power integrity and thermal management.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;"><span class="chip">PCB Design</span><span class="chip">KiCAD</span><span class="chip">STM32</span></div>
+            <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;"><button type="button" class="dbtn" onClick="{{ openPcb }}">View details</button><a class="link" href="assets/docs/rnd-report-drone-pcb.pdf" target="_blank" rel="noopener">Read report ↗</a><a class="link" href="assets/docs/rnd-presentation.pptx" download="">Slides (PPTX) ↓</a></div>
           </article>
-        </sc-for>
-        <sc-for list="{{ eduItc }}" as="ed" hint-placeholder-count="1">
-          <article class="crd" style="padding:30px;display:grid;gap:15px;align-content:start;">
-            <div style="display:flex;justify-content:space-between;gap:16px;align-items:center;">
-              <div style="display:flex;align-items:center;gap:14px;min-width:0;">
-                <div style="width:46px;height:46px;flex:none;border:1px solid #2b2f36;border-radius:10px;background:#f4f4f5;overflow:hidden;padding:5px;">
-                  <img src="assets/logo/itc.png" alt="Institute of Technology of Cambodia" style="width:100%;height:100%;object-fit:contain;display:block;">
-                </div>
-                <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;color:#6f737b;line-height:1.4;">{{ ed.institution }}</div>
-              </div>
-              <div style="font-size:13px;color:#f0a930;flex:none;">{{ ed.period }}</div>
-            </div>
-            <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:23px;line-height:1.2;letter-spacing:-0.025em;margin:0;">{{ ed.program }}</h3>
-            <ul style="margin:2px 0 0;padding-left:19px;display:grid;gap:7px;font-size:15px;line-height:1.6;color:#a9acb4;">
-              <sc-for list="{{ ed.bullets }}" as="b" hint-placeholder-count="3">
-                <li>{{ b }}</li>
-              </sc-for>
-            </ul>
-            <div style="display:flex;flex-wrap:wrap;gap:7px;">
-              <sc-for list="{{ ed.tags }}" as="t" hint-placeholder-count="2">
-                <span class="chip">{{ t }}</span>
-              </sc-for>
-            </div>
+          <article class="c hov" style="display:grid;gap:16px;align-content:start;">
+            <div class="pimg"><img src="assets/img/robocon.jpg" alt="Robocon Cambodia competition robot and team" style="object-fit:cover;"></div>
+            <span class="mono">ITC DC Lab · Robocon Cambodia · 2023</span>
+            <h3 class="pt" style="font-size:22px;">Competition Robot · Robocon Cambodia</h3>
+            <p style="margin:0;color:#a1a1aa;font-size:15px;line-height:1.65;">Coded control systems and built controller circuitry for a competition robot; placed 1st Runner Up nationally and 9th internationally.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;"><span class="chip">Robot Control</span><span class="chip">Circuit Design</span></div>
+            <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;"><button type="button" class="dbtn" onClick="{{ openRobocon }}">View details</button></div>
           </article>
-        </sc-for>
-      </div>
-      <div class="crd" style="margin-top:22px;padding:26px 30px;display:grid;gap:10px;">
-        <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;color:#6f737b;">Certifications</div>
-        <p style="font-size:16px;line-height:1.65;color:#a9acb4;margin:0;text-wrap:pretty;">IELTS Academic, overall band 6.5, CEFR B2 (December 2026; Listening 7.5, Reading 6.0, Writing 5.5, Speaking 6.0), English B2 (CEFR, Institute of Technology of Cambodia), MATLAB Onramps, Altium PCB, and international engineering workshops at Kasetsart University, Thailand (2025).</p>
-      </div>
-    </section>
-
-    <section class="rv" id="experience" data-screen-label="Experience" data-n="02" style="padding:clamp(64px,9vw,116px) 0 0;scroll-margin-top:90px;">
-      <p class="kick">02 — Experience</p>
-      <h2 class="h2" style="font-size:clamp(34px,4.6vw,60px);margin-bottom:40px;">Experience</h2>
-      <div style="display:grid;grid-template-columns:14px 1fr;column-gap:26px;">
-        <sc-for list="{{ experiences }}" as="exp" hint-placeholder-count="4">
-          <div style="display:grid;grid-template-rows:auto 1fr;justify-items:center;">
-            <div class="tdot" style="width:9px;height:9px;border-radius:50%;background:#f0a930;margin-top:9px;box-shadow:0 0 0 4px rgba(240,169,48,0.14);"></div>
-            <div class="tline" style="width:1px;background:#23262c;"></div>
-          </div>
-          <div style="padding-bottom:34px;display:grid;gap:12px;">
-            <div style="display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;">
-              <div style="width:40px;height:40px;flex:none;border:1px solid #2b2f36;border-radius:9px;background:#f4f4f5;overflow:hidden;padding:4px;">
-                <img data-src="{{ exp.logoSrc }}" alt="{{ exp.org }}" style="width:100%;height:100%;object-fit:contain;display:block;"/>
-              </div>
-              <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;letter-spacing:-0.02em;margin:0;">{{ exp.role }}</h3>
-              <span style="font-size:13px;color:#f0a930;letter-spacing:0.03em;">{{ exp.period }}</span>
-            </div>
-            <div style="font-size:15px;color:#9a9da5;letter-spacing:0.02em;">{{ exp.org }}</div>
-            <ul style="margin:2px 0 0;padding-left:19px;display:grid;gap:7px;font-size:15px;line-height:1.6;color:#a9acb4;">
-              <sc-for list="{{ exp.bullets }}" as="b" hint-placeholder-count="3">
-                <li>{{ b }}</li>
-              </sc-for>
-            </ul>
-            <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:4px;">
-              <sc-for list="{{ exp.tags }}" as="t" hint-placeholder-count="2">
-                <span class="chip">{{ t }}</span>
-              </sc-for>
-            </div>
-          </div>
-        </sc-for>
-      </div>
-    </section>
-
-    <section class="rv" id="work" data-screen-label="Featured Project" data-n="03" style="padding:clamp(64px,9vw,116px) 0 0;scroll-margin-top:90px;">
-      <p class="kick">03 — Featured Project</p>
-      <h2 class="h2" style="margin-bottom:38px;">{{ featuredProject.title }}</h2>
-      <div style="border-radius:18px;overflow:hidden;border:1px solid #23262c;background:#14161a;">
-        <div style="width:100%;aspect-ratio:16/9;background:#0f1114;display:block;overflow:hidden;min-height:0;position:relative;">
-          <div class="ticks"><i></i><i></i><i></i><i></i></div>
-          <img id="featImg" src="assets/img/delta-robot.gif" alt="Vision-Based Delta Robot Pick-and-Place System (ROS 2)" style="width:100%;height:100%;object-fit:contain;display:block;">
-        </div>
-        <div class="featGrid" style="display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,52px);padding:clamp(28px,4vw,44px);">
-          <div style="display:grid;gap:22px;align-content:start;">
-            <div style="font-family:'Space Grotesk',sans-serif;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;color:#6f737b;">{{ featuredProject.kicker }}</div>
-            <p style="font-size:17px;line-height:1.7;color:#a9acb4;margin:0;text-wrap:pretty;">{{ featuredProject.desc }}</p>
-            <div style="display:flex;flex-wrap:wrap;gap:8px;">
-              <sc-for list="{{ featuredProject.tags }}" as="t" hint-placeholder-count="4">
-                <span class="chip hot">{{ t }}</span>
-              </sc-for>
-            </div>
-            <div style="display:flex;flex-wrap:wrap;gap:12px;">
-              <sc-for list="{{ featuredProject.mediaLinks }}" as="m" hint-placeholder-count="2">
-                <button type="button" class="b2" onClick="{{ m.open }}">{{ m.label }}</button>
-              </sc-for>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <section class="rv" data-screen-label="Other Projects" data-n="04" style="padding:clamp(56px,7vw,88px) 0 0;">
-      <p class="kick">04 — Other Projects</p>
-      <h2 class="h2" style="margin-bottom:38px;">Selected work</h2>
-      <div class="stg" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;">
-        <sc-for list="{{ projPcb }}" as="p" hint-placeholder-count="1">
-          <article class="crd" style="overflow:hidden;display:grid;grid-template-rows:auto 1fr;">
-            <div style="width:100%;height:210px;background:#0f1114;">
-              <img src="assets/img/drone-pcb.jpg" alt="Multi-Layer PCB Design for Drones" style="width:100%;height:100%;object-fit:cover;object-position:center;display:block;">
-            </div>
-            <div style="padding:26px;display:grid;gap:15px;align-content:start;">
-              <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;color:#6f737b;">{{ p.kicker }}</div>
-              <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:21px;line-height:1.2;letter-spacing:-0.02em;margin:0;">{{ p.title }}</h3>
-              <p style="font-size:15px;line-height:1.65;color:#9a9da5;margin:0;text-wrap:pretty;">{{ p.desc }}</p>
-              <div style="display:flex;flex-wrap:wrap;gap:7px;">
-                <sc-for list="{{ p.tags }}" as="t" hint-placeholder-count="3">
-                  <span class="chip">{{ t }}</span>
-                </sc-for>
-              </div>
-              <sc-if value="{{ p.hasMedia }}" hint-placeholder-val="{{ true }}">
-                <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
-                  <sc-for list="{{ p.mediaLinks }}" as="m" hint-placeholder-count="2">
-                    <button type="button" class="b2" style="padding:9px 16px;font-size:13px;" onClick="{{ m.open }}">{{ m.label }}</button>
-                  </sc-for>
-                </div>
-              </sc-if>
-            </div>
-          </article>
-        </sc-for>
-        <sc-for list="{{ projRobocon }}" as="p" hint-placeholder-count="1">
-          <article class="crd" style="overflow:hidden;display:grid;grid-template-rows:auto 1fr;">
-            <div style="width:100%;height:210px;background:#0f1114;">
-              <img src="assets/img/robocon.jpg" alt="Competition Robot — Robocon Cambodia" style="width:100%;height:100%;object-fit:cover;display:block;">
-            </div>
-            <div style="padding:26px;display:grid;gap:15px;align-content:start;">
-              <div style="font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:0.13em;text-transform:uppercase;color:#6f737b;">{{ p.kicker }}</div>
-              <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:21px;line-height:1.2;letter-spacing:-0.02em;margin:0;">{{ p.title }}</h3>
-              <p style="font-size:15px;line-height:1.65;color:#9a9da5;margin:0;text-wrap:pretty;">{{ p.desc }}</p>
-              <div style="display:flex;flex-wrap:wrap;gap:7px;">
-                <sc-for list="{{ p.tags }}" as="t" hint-placeholder-count="3">
-                  <span class="chip">{{ t }}</span>
-                </sc-for>
-              </div>
-              <sc-if value="{{ p.hasMedia }}" hint-placeholder-val="{{ true }}">
-                <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
-                  <sc-for list="{{ p.mediaLinks }}" as="m" hint-placeholder-count="2">
-                    <button type="button" class="b2" style="padding:9px 16px;font-size:13px;" onClick="{{ m.open }}">{{ m.label }}</button>
-                  </sc-for>
-                </div>
-              </sc-if>
-            </div>
-          </article>
-        </sc-for>
+    <!-- EXPERIENCE -->
+    <section id="experience" class="wrap s">
+      <div class="sh">
+        <div><span class="mono">04 · Experience</span><h2>Where I've <span class="sf">worked</span></h2></div>
+        <p>From competition robotics to embedded R&amp;D, plus coaching and teaching on the side.</p>
       </div>
-    </section>
-
-    <section class="rv" id="media" data-screen-label="Media" data-n="05" style="padding:clamp(64px,9vw,116px) 0 0;scroll-margin-top:90px;">
-      <p class="kick">05 — Media</p>
-      <h2 class="h2" style="margin-bottom:10px;">Media library</h2>
-      <p style="font-size:16px;color:#8d9099;max-width:60ch;margin:0 0 38px;">Reports, defense slides, and certificates. Click any item to open it in a viewer.</p>
-      <div class="stg" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;">
-        <sc-for list="{{ media }}" as="m" hint-placeholder-count="6">
-          <article class="crd" style="padding:24px;display:grid;gap:13px;align-content:start;">
-            <div class="pv"><img data-src="{{ m.cover }}" alt="{{ m.title }} first page" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block;"/></div>
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-              <span class="chip hot">{{ m.type }}</span>
-              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#5c6068" stroke-width="1.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>
-            </div>
-            <h3 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:17px;line-height:1.3;letter-spacing:-0.015em;margin:0;">{{ m.title }}</h3>
-            <p style="font-size:14px;line-height:1.6;color:#8d9099;margin:0;text-wrap:pretty;">{{ m.desc }}</p>
-            <button type="button" class="b1" style="margin-top:4px;justify-content:center;padding:10px 18px;font-size:13px;" onClick="{{ m.open }}">{{ m.actionLabel }}</button>
-          </article>
-        </sc-for>
-      </div>
-    </section>
-
-    <section class="rv" id="contact" data-screen-label="Contact" data-n="06" style="padding:clamp(64px,9vw,116px) 0 0;scroll-margin-top:90px;">
-      <p class="kick">06 — Contact</p>
-      <h2 class="h2" style="font-size:clamp(36px,5.4vw,68px);margin-bottom:44px;">Let's build<br>something together.</h2>
-      <div class="contactGrid crd" style="padding:clamp(30px,4vw,48px);display:grid;grid-template-columns:1fr auto;gap:clamp(28px,4vw,56px);align-items:center;">
-        <div style="display:grid;gap:16px;font-size:16px;color:#a9acb4;">
-          <div style="display:flex;gap:13px;align-items:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f0a930" stroke-width="1.5" style="flex:none;"><rect x="2" y="4" width="20" height="16" rx="2"></rect><path d="m22 6-10 7L2 6"></path></svg><a href="mailto:uymonyrotanaksambath@gmail.com">uymonyrotanaksambath@gmail.com</a></div>
-          <div style="display:flex;gap:13px;align-items:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f0a930" stroke-width="1.5" style="flex:none;"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path></svg><span>012 996 138</span></div>
-          <div style="display:flex;gap:13px;align-items:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f0a930" stroke-width="1.5" style="flex:none;"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path><path d="M9.2 9.1c.2-.5.4-.5.7-.5h.5c.2 0 .4 0 .5.4l.7 1.6c.1.2 0 .4-.1.6l-.4.5c-.1.2-.2.3 0 .6.4.7 1.2 1.5 1.9 1.9.2.1.4.1.5 0l.5-.5c.2-.2.4-.2.6-.1l1.5.7c.3.2.4.3.4.5v.5c0 .4-.2.6-.6.8-.4.2-1 .3-1.6.1-1.1-.3-2.4-1.1-3.4-2.1-1-1-1.8-2.3-2.1-3.4-.2-.6-.1-1.2.1-1.6z"></path></svg><a href="https://wa.me/85512996138" target="_blank" rel="noopener">WhatsApp — +855 12 996 138</a></div>
-          <div style="display:flex;gap:13px;align-items:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f0a930" stroke-width="1.5" style="flex:none;"><path d="M21.5 4.3 2.9 11.2c-.8.3-.8 1.4 0 1.7l4.4 1.5 1.7 5c.2.7 1.1.9 1.6.3l2.3-2.6 4.4 3.2c.6.4 1.4.1 1.6-.6l3.4-14.5c.2-.8-.6-1.5-1.3-1.2z"></path><path d="m7.3 14.4 9.9-7-7.4 8.3"></path></svg><a href="https://t.me/+85512996138" target="_blank" rel="noopener">Telegram — +855 12 996 138</a></div>
-          <div style="display:flex;gap:13px;align-items:flex-start;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f0a930" stroke-width="1.5" style="flex:none;margin-top:3px;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"></path><circle cx="12" cy="10" r="3"></circle></svg><span>Street 109, №26AE₃, Sangkat Monorum, Khan Prampi Makara, Phnom Penh</span></div>
-          <div style="display:flex;gap:13px;align-items:center;"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#f0a930" stroke-width="1.5" style="flex:none;"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg><a href="https://www.linkedin.com/in/uy-monyrotanak-sambath-a5a60a295/" target="_blank" rel="noopener">linkedin.com/in/uy-monyrotanak-sambath</a></div>
+      <div class="c" style="padding-top:clamp(16px,2vw,24px);padding-bottom:clamp(16px,2vw,24px);">
+        <div class="xp">
+          <img class="lg" src="assets/logo/saat.png" alt="SAAT R&amp;D Center logo">
+          <div><h3>Embedded Engineer<span class="now">Now</span></h3><div style="color:var(--mut);font-size:15px;margin-top:3px;">SAAT R&amp;D Center</div>
+            <ul><li>Embedded systems engineering in research and development.</li></ul></div>
+          <span class="mono when">Aug 2026 to Present</span>
         </div>
-        <div style="display:grid;gap:12px;">
-          <a href="mailto:uymonyrotanaksambath@gmail.com" class="b1" style="justify-content:center;">Email Me</a>
-          <a href="https://wa.me/85512996138" target="_blank" rel="noopener" class="b2" style="justify-content:center;">Message on WhatsApp</a>
-          <a href="https://t.me/+85512996138" target="_blank" rel="noopener" class="b2" style="justify-content:center;">Message on Telegram</a>
-          <a href="assets/docs/resume.pdf" download="" class="b2" style="justify-content:center;">Download Resume</a>
+        <div class="xp">
+          <img class="lg" src="assets/logo/dclab.jpeg" alt="DC Lab logo">
+          <div><h3>Robotics Club</h3><div style="color:var(--mut);font-size:15px;margin-top:3px;">Institute of Technology of Cambodia · DC Lab</div>
+            <ul><li>Robot control systems and controller circuit design.</li><li>Robocon Cambodia: 1st Runner Up nationally, 9th internationally (2023, hosted in Cambodia).</li></ul></div>
+          <span class="mono when">Jun 2022 to Present</span>
+        </div>
+        <div class="xp">
+          <img class="lg" src="assets/logo/uavx.jpg" alt="UAVx logo">
+          <div><h3>Drone Engineer Intern</h3><div style="color:var(--mut);font-size:15px;margin-top:3px;">UAVx Co., Ltd · AI Farm Robotic Factory</div>
+            <ul><li>Schematic design, PCB layout, and assembly for drone flight controller systems.</li></ul></div>
+          <span class="mono when">17 Jun to 16 Sep 2024</span>
+        </div>
+        <div class="xp">
+          <img class="lg" src="assets/logo/team-flash.png" alt="Team Flash logo">
+          <div><h3>Esports Head/Assistant Coach</h3><div style="color:var(--mut);font-size:15px;margin-top:3px;">Mobile Legends: Bang Bang</div>
+            <ul><li>Head Coach: Superman Team and Vanguard Clew. Assistant Coach: Flash KH.</li><li>Managed players and team operations, including roster coordination, scheduling, and acting as translator between players.</li><li>Draft strategy, scrim analysis, and player performance development.</li></ul></div>
+          <span class="mono when">2025 to Present</span>
+        </div>
+        <div class="xp">
+          <img class="lg" src="assets/logo/taramana.png" alt="TARAMANA logo">
+          <div><h3>English Teaching Volunteer</h3><div style="color:var(--mut);font-size:15px;margin-top:3px;">TARAMANA</div>
+            <ul><li>Prepared and taught lessons for kids and adults.</li></ul></div>
+          <span class="mono when">2023 · 25 hours</span>
         </div>
       </div>
     </section>
 
+    <!-- JOURNEY -->
+    <section id="journey" class="wrap s">
+      <div class="sh">
+        <div><span class="mono">05 · Journey</span><h2>Six years, <span class="sf">step by step</span></h2></div>
+        <p>From a telecom student soldering his first board to an embedded engineer in R&amp;D.</p>
+      </div>
+      <div class="tl">
+        <div class="c tli"><div class="tlrow"><span class="yr">2020</span><div><strong class="hd">Engineering begins</strong><ul><li>Started Telecommunication and Network Engineering at the Institute of Technology of Cambodia.</li></ul></div></div></div>
+        <div class="c tli"><div class="tlrow"><span class="yr">2022</span><div><strong class="hd">Joined DC Lab</strong><ul><li>Joined the ITC DC Lab Robotics Club and learned MATLAB/Simulink, KiCAD and SolidWorks.</li></ul></div></div></div>
+        <div class="c tli"><div class="tlrow"><span class="yr">2023</span><div><strong class="hd">On the podium</strong><ul><li>Robocon Cambodia: 1st Runner Up nationally, 9th internationally.</li><li>Moved to ECAM LaSalle for Robotics and Automation Engineering.</li></ul></div></div></div>
+        <div class="c tli"><div class="tlrow"><span class="yr">2024</span><div><strong class="hd">First industry role</strong><ul><li>Drone Engineer Intern at UAVx, designing multilayer flight controller PCBs.</li></ul></div></div></div>
+        <div class="c tli"><div class="tlrow"><span class="yr">2025</span><div><strong class="hd">Going international</strong><ul><li>International Workshop on Logistics &amp; Manufacturing Automation, Kasetsart University, Thailand.</li><li>Started coaching esports teams.</li></ul></div></div></div>
+        <div class="c tli"><div class="tlrow"><span class="yr">2026</span><div><strong class="hd">Graduate and engineer</strong><ul><li>Thesis: vision based delta robot pick and place system (ROS 2).</li><li>Graduated from ECAM LaSalle. IELTS Academic 6.5.</li><li>Joined SAAT R&amp;D Center as an Embedded Engineer.</li></ul></div></div></div>
+      </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education" class="wrap s">
+      <div class="sh">
+        <div><span class="mono">06 · Education</span><h2>Study &amp; <span class="sf">certificates</span></h2></div>
+        <p>Engineering degrees in Phnom Penh, plus certificates and short courses.</p>
+      </div>
+      <div class="grid three" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+        <div class="c hov" style="display:grid;gap:12px;align-content:start;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><img src="assets/logo/ecam-lasalle.png" alt="ECAM LaSalle logo" style="height:40px;background:#f4f4f5;border-radius:10px;padding:5px;"><span class="now" style="margin:0;">Graduated 2026</span></div>
+          <h3 class="pt" style="font-size:20px;margin-top:6px;">Robotics and Automation Engineering</h3>
+          <span style="color:var(--mut);font-size:15px;">ECAM LaSalle, Phnom Penh</span>
+          <ul style="margin:0;padding-left:18px;color:#c4c4cc;font-size:15px;line-height:1.6;"><li>Exchange program participation.</li><li>Thesis: a vision based delta robot pick and place system.</li></ul>
+        </div>
+        <div class="c hov" style="display:grid;gap:12px;align-content:start;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;"><img src="assets/logo/itc.png" alt="ITC logo" style="height:40px;background:#f4f4f5;border-radius:10px;padding:5px;"><span class="mono">2020 to 2023</span></div>
+          <h3 class="pt" style="font-size:20px;margin-top:6px;">Telecommunication and Network Engineering</h3>
+          <span style="color:var(--mut);font-size:15px;">Institute of Technology of Cambodia</span>
+          <ul style="margin:0;padding-left:18px;color:#c4c4cc;font-size:15px;line-height:1.6;"><li>Completed Year 3 before transferring to ECAM.</li><li>Short courses: MATLAB/Simulink, KiCAD, SolidWorks (DC Lab).</li></ul>
+        </div>
+        <div class="c hov" style="display:grid;gap:12px;align-content:start;">
+          <span class="mono">Certifications</span>
+          <ul style="margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:15px;line-height:1.45;">
+            <li><strong class="hd">IELTS Academic 6.5</strong><br><span style="color:var(--mut);">CEFR B2 · December 2026</span></li>
+            <li><strong class="hd">English B2 (CEFR)</strong><br><span style="color:var(--mut);">Institute of Technology of Cambodia</span></li>
+            <li><strong class="hd">MATLAB Onramps · Altium PCB</strong></li>
+            <li><strong class="hd">Int’l Workshop on Logistics &amp; Manufacturing Automation</strong><br><span style="color:var(--mut);">Kasetsart University, Thailand (2025)</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- GITHUB -->
+    <section id="code" class="wrap s">
+      <div class="sh">
+        <div><span class="mono">07 · Code</span><h2>On <span class="sf">GitHub</span></h2></div>
+        <p>Firmware, boards and robot software I keep in public repositories.</p>
+      </div>
+      <div class="grid four" style="grid-template-columns:repeat(3,minmax(0,1fr));">
+        <a class="c hov repo" href="https://github.com/ObitoLambo/DeltaRobot" target="_blank" rel="noopener"><span class="gh"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></span><strong>Delta Robot</strong><span class="mono">View code ↗</span></a>
+        <a class="c hov repo" href="https://github.com/ObitoLambo/ESP32-Dual-Motor-Driver" target="_blank" rel="noopener"><span class="gh"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></span><strong>ESP32 Dual Motor Driver</strong><span class="mono">View code ↗</span></a>
+        <a class="c hov repo" href="https://github.com/ObitoLambo/STM32F103" target="_blank" rel="noopener"><span class="gh"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></span><strong>STM32F103</strong><span class="mono">View code ↗</span></a>
+        <a class="c hov repo" href="https://github.com/ObitoLambo/LoRa_AS32_TLL_100" target="_blank" rel="noopener"><span class="gh"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></span><strong>LoRa AS32 TLL 100</strong><span class="mono">View code ↗</span></a>
+        <a class="c hov repo" href="https://github.com/ObitoLambo/CF2X" target="_blank" rel="noopener"><span class="gh"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></span><strong>CF2X</strong><span class="mono">View code ↗</span></a>
+        <a class="c hov repo" href="https://github.com/ObitoLambo/pcb-design-review-skill" target="_blank" rel="noopener"><span class="gh"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></span><strong>PCB Design Review Skill</strong><span class="mono">View code ↗</span></a>
+      </div>
+      <div style="margin-top:18px;"><a class="btn s" href="https://github.com/ObitoLambo" target="_blank" rel="noopener">See all repositories ↗</a></div>
+    </section>
+
+    <!-- MEDIA -->
+    <section id="media" class="wrap s">
+      <div class="sh">
+        <div><span class="mono">08 · Media</span><h2>Documents &amp; <span class="sf">files</span></h2></div>
+        <p>Resume, thesis, reports and certificates. Open or download.</p>
+      </div>
+      <div class="grid four" style="grid-template-columns:repeat(4,minmax(0,1fr));">
+        <a class="c hov md" href="assets/docs/resume.pdf" target="_blank" rel="noopener"><div class="cv"><img src="assets/img/cover-resume.png" alt=""></div><span class="mono">PDF</span><strong>Resume</strong></a>
+        <a class="c hov md" href="assets/docs/thesis.pdf" target="_blank" rel="noopener"><div class="cv"><img src="assets/img/cover-thesis.png" alt=""></div><span class="mono">PDF</span><strong>Thesis: Delta Robot (ROS 2)</strong></a>
+        <a class="c hov md" href="assets/docs/thesis-defense-slides.pdf" target="_blank" rel="noopener"><div class="cv"><img src="assets/img/cover-slides.png" alt=""></div><span class="mono">Slides · PDF</span><strong>Thesis Defense Slides</strong></a>
+        <a class="c hov md" href="assets/docs/rnd-report-drone-pcb.pdf" target="_blank" rel="noopener"><div class="cv"><img src="assets/img/cover-report.png" alt=""></div><span class="mono">PDF</span><strong>R&amp;D Report: Drone PCB</strong></a>
+        <a class="c hov md" href="assets/docs/rnd-presentation.pptx" download=""><div class="cv"><img src="assets/img/rnd-presentation-thumb.jpg" alt=""></div><span class="mono">Slides · PPTX</span><strong>R&amp;D Presentation (ECAM)</strong></a>
+        <a class="c hov md" href="assets/docs/ielts-trf.pdf" target="_blank" rel="noopener"><div class="cv"><img src="assets/img/cover-ielts.png" alt=""></div><span class="mono">PDF</span><strong>IELTS Academic 6.5</strong></a>
+        <a class="c hov md" href="assets/docs/certificates.pdf" target="_blank" rel="noopener"><div class="cv"><img src="assets/img/cover-certificates.png" alt=""></div><span class="mono">PDF</span><strong>Certificates</strong></a>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="wrap s" style="padding-bottom:clamp(56px,7vw,96px);">
+      <div class="c" style="padding:clamp(28px,5vw,64px);background:linear-gradient(135deg,#16130c 0%,#111113 55%);border-color:#3a3020;">
+        <span class="mono">09 · Contact</span>
+        <h2 class="hd" style="font-weight:600;font-size:clamp(36px,6vw,84px);letter-spacing:-0.05em;line-height:.98;margin:14px 0 18px;">Let's build something <span class="sf acc">together.</span></h2>
+        <a href="mailto:uymonyrotanaksambath@gmail.com" class="hd" style="font-size:clamp(17px,2.2vw,28px);font-weight:500;letter-spacing:-0.02em;border-bottom:1px solid #f0a930;padding-bottom:4px;overflow-wrap:anywhere;">uymonyrotanaksambath@gmail.com</a>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:32px;">
+          <a href="mailto:uymonyrotanaksambath@gmail.com" class="btn p">Email me</a>
+          <button type="button" class="btn s copyb" onClick="{{ copyEmail }}" aria-live="polite">{{ copyLabel }}</button>
+          <a href="https://wa.me/85512996138" target="_blank" rel="noopener" class="btn s">WhatsApp</a>
+          <a href="https://t.me/+85512996138" target="_blank" rel="noopener" class="btn s">Telegram</a>
+          <a href="https://www.linkedin.com/in/uy-monyrotanak-sambath-a5a60a295/" target="_blank" rel="noopener" class="btn s">LinkedIn</a>
+          <a href="assets/docs/resume.pdf" download="" class="btn s">Download resume</a>
+        </div>
+        <p style="margin:28px 0 0;color:var(--mut);font-size:14px;line-height:1.6;">012 996 138 · Street 109, №26AE₃, Sangkat Monorum, Khan Prampi Makara, Phnom Penh</p>
+      </div>
+    </section>
   </main>
 
-  <footer style="border-top:1px solid #1c1f24;padding:30px 32px;">
-    <div style="max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;font-size:13px;color:#6f737b;">
-      <span>© 2026 UY Monyrotanak Sambath</span>
-      <span>Robotics and Automation Engineer — Phnom Penh, Cambodia</span>
+  <footer style="position:relative;z-index:1;border-top:1px solid #1b1b20;">
+    <div class="wrap" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:22px;padding-bottom:22px;color:#8b8b94;font-size:14px;">
+      <span>© 2026 Uy Monyrotanak Sambath</span>
+      <span>Robotics &amp; Automation Engineer · Phnom Penh, Cambodia</span>
     </div>
   </footer>
 
-  <sc-if value="{{ hasSelectedMedia }}" hint-placeholder-val="{{ false }}">
-    <div style="position:fixed;inset:0;z-index:100;background:rgba(6,7,8,0.8);backdrop-filter:blur(6px);display:grid;place-items:center;padding:24px;" onClick="{{ closeMedia }}">
-      <div role="dialog" aria-modal="true" style="width:min(960px,94vw);height:min(780px,90vh);background:#14161a;border:1px solid #2a2e35;border-radius:16px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;box-shadow:0 32px 90px rgba(0,0,0,0.7);" onClick="{{ stopProp }}">
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px;border-bottom:1px solid #23262c;">
-          <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:16px;letter-spacing:-0.01em;">{{ selectedMedia.title }}</div>
-          <button type="button" aria-label="Close" class="b2" style="padding:8px;border-radius:8px;" onClick="{{ closeMedia }}">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M18 6 6 18M6 6l12 12"></path></svg>
-          </button>
-        </div>
-        <sc-if value="{{ selectedMedia.embeddable }}" hint-placeholder-val="{{ true }}">
-          <iframe src="{{ selectedMedia.file }}" style="width:100%;height:100%;border:0;background:#0d0e10;"></iframe>
-        </sc-if>
-        <sc-if value="{{ selectedMedia.notEmbeddable }}" hint-placeholder-val="{{ false }}">
-          <div style="display:grid;place-items:center;align-content:center;gap:20px;padding:40px;text-align:center;">
-            <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#f0a930" stroke-width="1.4"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><path d="M14 2v6h6"></path></svg>
-            <p style="max-width:42ch;font-size:15px;line-height:1.65;color:#9a9da5;margin:0;">Preview isn't available for this PowerPoint file in the browser. Download it to view the slides.</p>
-            <a href="{{ selectedMedia.file }}" download="" class="b1">Download File</a>
+  <sc-if value="{{ modalOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="modalBg" onClick="{{ closeModal }}">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" onClick="{{ stopProp }}">
+        <div style="display:flex;justify-content:space-between;gap:16px;align-items:start;">
+          <div style="display:grid;gap:8px;">
+            <span class="mono">{{ m.kicker }}</span>
+            <h3 id="mTitle" class="pt" style="font-size:clamp(24px,3vw,36px);">{{ m.title }}</h3>
           </div>
-        </sc-if>
+          <button type="button" class="xbtn" aria-label="Close" onClick="{{ closeModal }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+        <div class="gal">
+          <sc-for list="{{ m.imgs }}" as="g" hint-placeholder-count="2">
+            <img src="{{ g.src }}" alt="{{ g.alt }}" class="{{ g.cls }}">
+          </sc-for>
+        </div>
+        <div class="pbr">
+          <div><span class="mono acc">Problem</span><p>{{ m.problem }}</p></div>
+          <div><span class="mono acc">What I built</span><ul><sc-for list="{{ m.built }}" as="b" hint-placeholder-count="3"><li>{{ b }}</li></sc-for></ul></div>
+          <div><span class="mono acc">Result</span><p>{{ m.result }}</p></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;"><sc-for list="{{ m.tags }}" as="t" hint-placeholder-count="3"><span class="chip">{{ t }}</span></sc-for></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <sc-for list="{{ m.links }}" as="l" hint-placeholder-count="2"><a class="btn s" href="{{ l.href }}" target="_blank" rel="noopener">{{ l.label }}</a></sc-for>
+        </div>
       </div>
     </div>
   </sc-if>
-
+  <sc-if value="{{ quickOpen }}" hint-placeholder-val="{{ false }}">
+    <div class="modalBg" onClick="{{ closeQuick }}">
+      <div class="modal qv" role="dialog" aria-modal="true" aria-labelledby="qTitle" onClick="{{ stopProp }}">
+        <div style="display:flex;justify-content:space-between;gap:16px;align-items:start;">
+          <div style="display:grid;gap:6px;">
+            <span class="mono">Quick view · for recruiters</span>
+            <h3 id="qTitle" class="pt" style="font-size:clamp(24px,3vw,34px);">Uy Monyrotanak <span class="sf acc">Sambath</span></h3>
+            <span style="color:var(--mut);font-size:15px;">Embedded Engineer at SAAT R&amp;D Center · Robotics &amp; Automation Engineering graduate (ECAM LaSalle, 2026) · Phnom Penh</span>
+          </div>
+          <button type="button" class="xbtn" aria-label="Close" onClick="{{ closeQuick }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+        </div>
+        <div class="qgrid">
+          <div><span class="mono acc">Top skills</span><ul><li>ROS 2, kinematics, computer vision</li><li>Embedded systems, STM32, CAN bus</li><li>PCB design (KiCAD, Altium)</li><li>SolidWorks, MATLAB/Simulink</li></ul></div>
+          <div><span class="mono acc">Top projects</span><ul><li>Vision Based Delta Robot (ROS 2), thesis 2026</li><li>Multilayer drone PCB, UAVx 2024</li><li>Robocon Cambodia 2023: 1st Runner Up</li></ul></div>
+          <div><span class="mono acc">Experience</span><ul><li>Embedded Engineer, SAAT R&amp;D Center (Aug 2026 to Present)</li><li>Robotics Club, ITC DC Lab (Jun 2022 to Present)</li><li>Drone Engineer Intern, UAVx (2024)</li></ul></div>
+          <div><span class="mono acc">Languages</span><ul><li>Khmer: Native</li><li>English: B2, IELTS Academic 6.5</li><li>French: Beginner</li></ul></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="assets/docs/resume.pdf" download="" class="btn p">Download resume</a>
+          <a href="mailto:uymonyrotanaksambath@gmail.com" class="btn s">Email me</a>
+          <a href="https://www.linkedin.com/in/uy-monyrotanak-sambath-a5a60a295/" target="_blank" rel="noopener" class="btn s">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </sc-if>
 </div>
-
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1280,&quot;height&quot;:900}}">
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":900}}'>
 class Component extends DCLogic {
-  state = { selectedMediaId: null };
+  state = { open: null, copied: false, quick: false };
 
-  media = [
-    { id: 'resume', cover: 'assets/img/cover-resume.png', type: 'PDF', title: 'Resume', desc: 'Full one-page resume covering experience, education, skills and certificates.', file: 'assets/docs/resume.pdf', embeddable: true },
-    { id: 'thesis', cover: 'assets/img/cover-thesis.png', type: 'PDF', title: 'Thesis — Vision-Based Delta Robot Pick-and-Place (ROS 2)', desc: 'Full final-year thesis document: forward/inverse kinematics, ROS 2 motor control, RealSense-based detection.', file: 'assets/docs/thesis.pdf', embeddable: true },
-    { id: 'slides', cover: 'assets/img/cover-slides.png', type: 'Slides (PDF)', title: 'Thesis Defense Slides', desc: '89-slide defense deck: introduction, methodology, results, conclusion.', file: 'assets/docs/thesis-defense-slides.pdf', embeddable: true },
-    { id: 'report', cover: 'assets/img/cover-report.png', type: 'PDF', title: 'R&D Report — PCB Design for Drones', desc: 'Internship dissertation: schematic design, PCB layout and signal/thermal analysis for a drone flight controller.', file: 'assets/docs/rnd-report-drone-pcb.pdf', embeddable: true },
-    { id: 'rnd_ppt', cover: 'assets/img/rnd-presentation-thumb.jpg', type: 'Slides (PPTX)', title: 'R&D Project Presentation (ECAM)', desc: 'Presentation deck covering the UAVx drone PCB R&D project.', file: 'assets/docs/rnd-presentation.pptx', embeddable: false },
-    { id: 'ielts', cover: 'assets/img/cover-ielts.png', type: 'PDF', title: 'IELTS Academic — Test Report Form', desc: 'IELTS Academic, December 2026: overall band 6.5 (CEFR B2). Listening 7.5, Reading 6.0, Writing 5.5, Speaking 6.0.', file: 'assets/docs/ielts-trf.pdf', embeddable: true },
-    { id: 'certificates', cover: 'assets/img/cover-certificates.png', type: 'PDF', title: 'Certificates', desc: 'Merged certificates: Int\u2019l Workshop on Logistics & Manufacturing Automation (Kasetsart University, 2025), English B2 CEFR (Institute of Technology of Cambodia, 2023).', file: 'assets/docs/certificates.pdf', embeddable: true },
-  ];
-
-  experiences = [
-    {
-      org: 'SAAT R&D Center', role: 'Embedded Engineer', logoSrc: 'assets/logo/saat.png', period: 'Aug 2026 – Present',
-      bullets: ['Embedded systems engineering in research and development.'],
-      tags: ['Embedded Systems'],
-    },
-    {
-      org: 'Institute of Technology of Cambodia — DC Lab', role: 'Robotics Club', logoSrc: 'assets/logo/dclab.jpeg', period: 'Jun 2022 – Present',
-      bullets: [
-        'Robot control systems and controller circuit design.',
-        'Robocon Cambodia: 1st Runner-Up nationally, 9th internationally (2023, Cambodia-hosted).',
+  projects = {
+    delta: {
+      kicker: 'ECAM LaSalle · Thesis · 2026',
+      title: 'Vision Based Delta Robot Pick and Place System (ROS 2)',
+      imgs: [
+        { src: 'assets/img/delta-robot-poster.jpg', alt: 'Delta robot above the conveyor', cls: 'fCov' },
+        { src: 'assets/img/cover-slides.png', alt: 'Thesis defense slides cover', cls: 'fTop' },
       ],
+      problem: 'Pick objects off a moving conveyor automatically, using a camera to find each object and a fast parallel robot to grab it.',
+      built: [
+        'Forward and inverse kinematics for a Delta parallel robot.',
+        'ROS 2 motor control over CAN bus.',
+        'Object detection with a RealSense D455 camera on a Jetson Orin Nano.',
+      ],
+      result: 'A working vision guided pick and place system, presented as my final year thesis at ECAM LaSalle (2026).',
+      tags: ['ROS 2', 'CAN Bus', 'RealSense D455', 'Jetson Orin Nano', 'Kinematics'],
+      links: [ { label: 'Read thesis ↗', href: 'assets/docs/thesis.pdf' }, { label: 'Defense slides ↗', href: 'assets/docs/thesis-defense-slides.pdf' } ],
+    },
+    pcb: {
+      kicker: 'UAVx Co., Ltd · Internship · Jun to Sep 2024',
+      title: 'Multilayer PCB Design for Drones',
+      imgs: [
+        { src: 'assets/img/drone-pcb.jpg', alt: 'Drone flight controller PCB set', cls: 'fCon' },
+        { src: 'assets/img/drone-pcb-close.jpg', alt: 'Close up of two flight controller boards', cls: 'fCov' },
+      ],
+      problem: 'Design the flight controller electronics for a drone at UAVx’s AI Farm Robotic Factory.',
+      built: [
+        'Schematic and multilayer PCB layout for the flight controller stack.',
+        'Parts: STM32F405RGTx, BMI088, BMP388, nRF51x22 and RFX2411N.',
+        'Signal and power integrity, plus thermal management.',
+      ],
+      result: 'A full R&D report and presentation delivered for the internship.',
+      tags: ['PCB Design', 'KiCAD', 'STM32'],
+      links: [ { label: 'Read report ↗', href: 'assets/docs/rnd-report-drone-pcb.pdf' }, { label: 'Slides (PPTX) ↓', href: 'assets/docs/rnd-presentation.pptx' } ],
+    },
+    robocon: {
+      kicker: 'ITC DC Lab · Robocon Cambodia · 2023',
+      title: 'Competition Robot · Robocon Cambodia',
+      imgs: [ { src: 'assets/img/robocon.jpg', alt: 'Robocon Cambodia competition robot and team', cls: 'fCov' } ],
+      problem: 'Build a competition robot for Robocon Cambodia 2023, hosted in Cambodia.',
+      built: [ 'Robot control code and remote controllers.', 'Custom controller circuits.' ],
+      result: '1st Runner Up nationally and 9th internationally.',
       tags: ['Robot Control', 'Circuit Design'],
+      links: [],
     },
-    {
-      org: 'UAVx Co., Ltd — AI Farm Robotic Factory', role: 'Drone Engineer Intern', logoSrc: 'assets/logo/uavx.jpg', period: '17 Jun – 16 Sep 2024',
-      bullets: ['Schematic design, PCB layout, and assembly for drone flight-controller systems.'],
-      tags: ['PCB Design', 'KiCAD'],
-    },
-    {
-      org: 'Mobile Legends: Bang Bang', role: 'Esports Head/Assistant Coach', logoSrc: 'assets/logo/team-flash.png', period: '2025 – Present',
-      bullets: [
-        'Head Coach: Superman Team and Vanguard Clew. Assistant Coach: Flash KH.',
-        'Managed players and team operations, including roster coordination, scheduling, and acting as translator between players.',
-        'Draft strategy, scrim analysis, and player performance development.',
-      ],
-      tags: ['Coaching', 'Strategy', 'Team Management'],
-    },
-    {
-      org: 'TARAMANA', role: 'English Teaching Volunteer', logoSrc: 'assets/logo/taramana.png', period: '2023 · 25 hours',
-      bullets: ['Prepared and taught lessons for kids and adults.'],
-      tags: ['Volunteering'],
-    },
-  ];
+  };
 
-  education = [
-    {
-      institution: 'ECAM LaSalle, Phnom Penh', program: 'Robotics and Automation Engineering Degree', period: 'Graduated 2026',
-      bullets: ['Exchange program participation.', 'Thesis: a vision-based delta robot pick-and-place system.'],
-      tags: ['ROS 2', 'Kinematics'],
-      logoId: 'logo-ecam', logoPlaceholder: 'ECAM logo', logoSrc: 'assets/logo/ecam-lasalle.png',
-    },
-    {
-      institution: 'Institute of Technology of Cambodia', program: 'Telecommunication and Network Engineering', period: '2020 – 2023',
-      bullets: [
-        'Completed Year 3 before transferring to ECAM.',
-        'Short courses: MATLAB/Simulink, KiCAD, SolidWorks (DC Lab).',
-      ],
-      tags: ['MATLAB/Simulink', 'SolidWorks'],
-      logoId: 'logo-itc', logoPlaceholder: 'ITC logo', logoSrc: 'assets/logo/itc.png',
-    },
-  ];
 
-  openMedia = (id) => (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ selectedMediaId: id }); };
-  closeMedia = () => this.setState({ selectedMediaId: null });
-  stopProp = (e) => { if (e && e.stopPropagation) e.stopPropagation(); };
+  startDelta() {
+    const cv = document.getElementById('deltaCv');
+    if (!cv) return;
+    const ctx = cv.getContext('2d');
+    const $ = (id) => document.getElementById(id);
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // geometry (mm)
+    const F = 346, E = 115, RF = 120, RE = 290;
+    const T30 = 1 / Math.sqrt(3), D2R = Math.PI / 180;
+    const yB = -0.5 * T30 * F, rE = 0.5 * T30 * E;
+    const arm = (x0, y0, z0) => {
+      y0 -= rE;
+      const a = (x0 * x0 + y0 * y0 + z0 * z0 + RF * RF - RE * RE - yB * yB) / (2 * z0);
+      const b = (yB - y0) / z0;
+      const d = -(a + b * yB) * (a + b * yB) + RF * (b * b * RF + RF);
+      if (d < 0) return null;
+      const yj = (yB - a * b - Math.sqrt(d)) / (b * b + 1), zj = a + b * yj;
+      return Math.atan2(-zj, yB - yj);
+    };
+    const PHI = [0, 120, 240].map((d) => d * D2R);
+    const ik = (x, y, z) => {
+      const out = [];
+      for (const p of PHI) {
+        const c = Math.cos(p), s = Math.sin(p);
+        const t = arm(x * c + y * s, y * c - x * s, z);
+        if (t === null) return null;
+        out.push(t);
+      }
+      return out;
+    };
+    const rot = (p, v) => { const c = Math.cos(p), s = Math.sin(p); return [v[0] * c - v[1] * s, v[0] * s + v[1] * c, v[2]]; };
+
+    // scene
+    const ZT = -330, PICK = [-95, 20], PLACE = { amber: [70, -70], white: [95, 20], teal: [70, 95] };
+    const COLS = { amber: '#f0a930', white: '#e4e4e7', teal: '#2dd4bf' };
+    const seq = ['amber', 'teal', 'white', 'teal', 'amber', 'white'];
+    let next = 0, sorted = 0, held = null, placed = [];
+    const queue = () => seq[next % seq.length];
+    let pos = [0, 0, -270], plan = [], t0 = 0, from = pos.slice(), cur = null;
+    const HOVER = -265, LOW = ZT + 18;
+    const makePlan = () => {
+      const col = queue(), dst = PLACE[col];
+      const off = placed.filter((b) => b.col === col).length;
+      return [
+        { to: [PICK[0], PICK[1], HOVER], ms: 650 },
+        { to: [PICK[0], PICK[1], LOW], ms: 380, then: () => { held = col; } },
+        { to: [PICK[0], PICK[1], HOVER], ms: 320 },
+        { to: [dst[0], dst[1], HOVER + 0], ms: 700 },
+        { to: [dst[0], dst[1], LOW + off * 14], ms: 380, then: () => { placed.push({ col, x: dst[0], y: dst[1], h: off }); if (placed.length > 9) placed.splice(0, 3); held = null; next++; sorted++; } },
+        { to: [dst[0], dst[1], HOVER], ms: 320 },
+      ];
+    };
+    const ease = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+
+    // view
+    let W = 0, H = 0, S = 1, CX = 0, CY = 0, yaw = -0.5;
+    const PITCH = 0.42;
+    const resize = () => {
+      const r = cv.getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio || 1);
+      W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      S = Math.min(W / 520, H / 560); CX = W / 2; CY = H * 0.26;
+    };
+    const P = (v) => {
+      const c = Math.cos(yaw), s = Math.sin(yaw);
+      const X = v[0] * c - v[1] * s, Y = v[0] * s + v[1] * c;
+      return [CX + S * X, CY - S * (v[2] * Math.cos(PITCH) + Y * Math.sin(PITCH)), Y];
+    };
+    const line = (a, b, col, w) => { const A = P(a), B = P(b); ctx.strokeStyle = col; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); ctx.stroke(); };
+    const dot = (a, r, col) => { const A = P(a); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(A[0], A[1], r, 0, 7); ctx.fill(); };
+    const poly = (pts, fill, stroke) => { ctx.beginPath(); pts.map(P).forEach((p, i) => i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.closePath(); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.2; ctx.stroke(); } };
+    const cube = (x, y, z, col, sz) => {
+      const h = sz / 2, b = [[x - h, y - h, z], [x + h, y - h, z], [x + h, y + h, z], [x - h, y + h, z]], t = b.map((p) => [p[0], p[1], z + sz]);
+      for (let i = 0; i < 4; i++) poly([b[i], b[(i + 1) % 4], t[(i + 1) % 4], t[i]], col + 'aa', 'rgba(0,0,0,.35)');
+      poly(t, col, 'rgba(255,255,255,.25)');
+    };
+
+    let mouse = null, lastMove = 0;
+    const toPlane = (e) => {
+      const r = cv.getBoundingClientRect();
+      const mx = (e.clientX - r.left - CX) / S, my = (e.clientY - r.top) ;
+      const k = Math.max(0, Math.min(1, (my / H)));
+      const c = Math.cos(yaw), s = Math.sin(yaw);
+      const X = mx, Y = (k - 0.62) * -380;
+      return [X * c + Y * s, -X * s + Y * c];
+    };
+    cv.addEventListener('pointermove', (e) => { mouse = toPlane(e); lastMove = performance.now(); });
+    cv.addEventListener('pointerleave', () => { lastMove = 0; });
+
+    const draw = (now) => {
+      ctx.clearRect(0, 0, W, H);
+      // table grid
+      for (let i = -150; i <= 150; i += 30) { line([i, -150, ZT], [i, 150, ZT], 'rgba(255,255,255,.05)', 1); line([-150, i, ZT], [150, i, ZT], 'rgba(255,255,255,.05)', 1); }
+      // conveyor at pick
+      poly([[-150, -5, ZT], [-60, -5, ZT], [-60, 45, ZT], [-150, 45, ZT]], 'rgba(255,255,255,.04)', 'rgba(255,255,255,.12)');
+      // bins
+      for (const k in PLACE) { const d = PLACE[k]; poly([[d[0] - 22, d[1] - 22, ZT], [d[0] + 22, d[1] - 22, ZT], [d[0] + 22, d[1] + 22, ZT], [d[0] - 22, d[1] + 22, ZT]], null, COLS[k] + '88'); }
+      placed.forEach((b) => cube(b.x, b.y, ZT + b.h * 14, COLS[b.col], 14));
+      // waiting part + vision box
+      if (!held && !mouse) {
+        cube(PICK[0], PICK[1], ZT, COLS[queue()], 14);
+        const A = P([PICK[0] - 16, PICK[1] - 16, ZT]), B = P([PICK[0] + 16, PICK[1] + 16, ZT + 20]);
+        ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 1.2; ctx.setLineDash([4, 3]);
+        const x = Math.min(A[0], B[0]) - 6, y = Math.min(A[1], B[1]) - 10, w = Math.abs(A[0] - B[0]) + 12, h = Math.abs(A[1] - B[1]) + 14;
+        ctx.strokeRect(x, y, w, h); ctx.setLineDash([]);
+        ctx.fillStyle = '#22c55e'; ctx.font = '600 10px JetBrains Mono, monospace'; ctx.fillText(queue() + ' 0.97', x, y - 4);
+      }
+      // robot
+      const th = ik(pos[0], pos[1], pos[2]);
+      if (!th) return;
+      const base = PHI.map((p) => rot(p, [0, yB, 0]));
+      const tri = [0, 1, 2].map((i) => rot(PHI[i], [0, -yB * 2, 0]));
+      poly(tri, 'rgba(240,169,48,.10)', 'rgba(240,169,48,.7)');
+      const eff = PHI.map((p) => { const v = rot(p, [0, -rE, 0]); return [v[0] + pos[0], v[1] + pos[1], pos[2]]; });
+      // shadow
+      const sh = P([pos[0], pos[1], ZT]); ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.beginPath(); ctx.ellipse(sh[0], sh[1], 26 * S, 10 * S, 0, 0, 7); ctx.fill();
+      PHI.forEach((p, i) => {
+        const j = base[i];
+        const el = rot(p, [0, yB - RF * Math.cos(th[i]), -RF * Math.sin(th[i])]);
+        const tang = rot(p, [1, 0, 0]);
+        line(j, el, '#f0a930', 5 * S);
+        for (const o of [-9, 9]) line([el[0] + tang[0] * o, el[1] + tang[1] * o, el[2]], [eff[i][0] + tang[0] * o, eff[i][1] + tang[1] * o, eff[i][2]], '#a1a1aa', 1.6 * S);
+        dot(j, 4 * S, '#09090b'); dot(j, 2.5 * S, '#f0a930'); dot(el, 3.5 * S, '#fafafa');
+      });
+      poly(eff, '#27272a', '#fafafa');
+      line([pos[0], pos[1], pos[2]], [pos[0], pos[1], pos[2] - 14], '#fafafa', 2 * S);
+      if (held) cube(pos[0], pos[1], pos[2] - 28, COLS[held], 14);
+      // readout
+      {
+        $('ikT1') && ($('ikT1').textContent = (th[0] / D2R).toFixed(1) + '°');
+        $('ikT2') && ($('ikT2').textContent = (th[1] / D2R).toFixed(1) + '°');
+        $('ikT3') && ($('ikT3').textContent = (th[2] / D2R).toFixed(1) + '°');
+        $('ikXYZ') && ($('ikXYZ').textContent = 'x ' + pos[0].toFixed(1) + ' · y ' + pos[1].toFixed(1) + ' · z ' + pos[2].toFixed(1));
+        $('ikCount') && ($('ikCount').textContent = 'Sorted ' + sorted);
+        $('ikMode') && ($('ikMode').textContent = mouse ? 'MANUAL · you are driving' : 'AUTO · pick and place');
+      }
+    };
+
+    const step = (now) => {
+      if (mouse && now - lastMove > 1800) { mouse = null; plan = []; held = null; }
+      if (mouse) {
+        const tgt = [Math.max(-120, Math.min(120, mouse[0])), Math.max(-120, Math.min(120, mouse[1])), -285];
+        if (ik(tgt[0], tgt[1], tgt[2])) for (let i = 0; i < 3; i++) pos[i] += (tgt[i] - pos[i]) * 0.18;
+      } else {
+        if (!cur) { if (!plan.length) plan = makePlan(); cur = plan.shift(); from = pos.slice(); t0 = now; }
+        const k = Math.min(1, (now - t0) / cur.ms), e = ease(k);
+        for (let i = 0; i < 3; i++) pos[i] = from[i] + (cur.to[i] - from[i]) * e;
+        if (k >= 1) { if (cur.then) cur.then(); cur = null; }
+      }
+      yaw = -0.5 + Math.sin(now / 6000) * 0.22;
+      draw(now);
+    };
+
+    resize();
+    this._ro = new ResizeObserver(() => { resize(); draw(performance.now()); });
+    this._ro.observe(cv);
+    if (reduce) { pos = [20, 10, -290]; draw(0); return; }
+    let vis = true, raf = 0;
+    const loop = (now) => { if (vis) step(now); raf = requestAnimationFrame(loop); this._raf = raf; };
+    this._vio = new IntersectionObserver((en) => { vis = en[0].isIntersecting; });
+    this._vio.observe(cv);
+    raf = requestAnimationFrame(loop); this._raf = raf;
+  }
 
   componentDidMount() {
-    this._onKey = (e) => { if (e.key === 'Escape') this.closeMedia(); };
-    document.addEventListener('keydown', this._onKey);
-
-    const de = document.documentElement;
-    this._revealAll = () => document.querySelectorAll('.rv, .stg').forEach(el => el.classList.add('on'));
-
-    // Locate the element that actually scrolls; may be none in embedded contexts.
-    let scroller = null;
-    let n = document.querySelector('main') || document.body;
-    while (n && n !== de) {
-      const oy = getComputedStyle(n).overflowY;
-      if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight > n.clientHeight + 4) { scroller = n; break; }
-      n = n.parentElement;
+    try { this.startDelta(); } catch (e) {}
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this._onKey = (e) => { if (e.key === 'Escape' && (this.state.open || this.state.quick)) this.setState({ open: null, quick: false }); };
+    const glow = document.getElementById('pcbGlow');
+    if (glow && window.matchMedia('(pointer: fine)').matches) {
+      this._onMove = (e) => { glow.style.setProperty('--mx', e.clientX + 'px'); glow.style.setProperty('--my', e.clientY + 'px'); glow.classList.add('on'); };
+      this._onLeave = () => glow.classList.remove('on');
+      window.addEventListener('pointermove', this._onMove, { passive: true });
+      document.addEventListener('mouseleave', this._onLeave);
     }
-    this._scroller = scroller;
+    window.addEventListener('keydown', this._onKey);
 
-    this._hydrateImgs = () => {
-      document.querySelectorAll('img[data-src]').forEach(im => {
-        const src = im.getAttribute('data-src');
-        if (src && src.indexOf('{{') === -1 && !im.getAttribute('src')) im.setAttribute('src', src);
-      });
-    };
+    const vid = document.getElementById('deltaVid');
+    const syncVideo = () => { if (!vid) return; vid.muted = true; if (reduce.matches) vid.pause(); else { const p = vid.play(); if (p && p.catch) p.catch(() => {}); } };
+    syncVideo();
+    this._onMotion = () => syncVideo();
+    if (reduce.addEventListener) reduce.addEventListener('change', this._onMotion);
 
-    this._syncPreviews = () => { this._hydrateImgs(); };
-
-    this._onMove = (e) => {
-      const card = e.target && e.target.closest ? e.target.closest('.crd') : null;
-      if (!card) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - r.top) + 'px');
-      const cx = (e.clientX - r.left) / r.width - 0.5;
-      const cy = (e.clientY - r.top) / r.height - 0.5;
-      card.style.setProperty('--tx', (cx * 4.5).toFixed(2) + 'deg');
-      card.style.setProperty('--ty', (-cy * 3.5).toFixed(2) + 'deg');
-    };
-    this._onLeave = (e) => {
-      const card = e.target && e.target.closest ? e.target.closest('.crd') : null;
-      if (card) { ['--mx','--my','--tx','--ty'].forEach(p => card.style.removeProperty(p)); }
-    };
-    document.addEventListener('pointermove', this._onMove, { passive: true });
-    document.addEventListener('pointerout', this._onLeave, { passive: true });
-
-    this._onVis = () => {
-      if (document.hidden) return;
-      if (this._syncPreviews) this._syncPreviews();
-      if (this._syncNav) this._syncNav();
-    };
-    document.addEventListener('visibilitychange', this._onVis);
-
-    // --- Nav highlight: works off whichever scroll offset is live. ---
-    this._ids = ['about','education','experience','work','media','contact'];
-    this._syncNav = () => {
-      const vh = (scroller ? scroller.clientHeight : de.clientHeight) || 1;
-      const probe = vh * 0.35;
-      let active = null;
-      const first = document.getElementById(this._ids[0]);
-      if (!first || first.getBoundingClientRect().top === 0) {
-        document.querySelectorAll('.navlink').forEach(a => a.classList.remove('act'));
-        return;
-      }
-      this._ids.forEach(id => {
-        const el = document.getElementById(id);
-        if (el && el.getBoundingClientRect().top <= probe) active = id;
-      });
-      document.querySelectorAll('.navlink').forEach(a => a.classList.toggle('act', a.dataset.nav === active));
-    };
-
-    this._syncMotion = () => {
-      const doc = scroller || de;
-      const top = scroller ? scroller.scrollTop : (window.scrollY || de.scrollTop || 0);
-      const max = Math.max(1, doc.scrollHeight - (scroller ? scroller.clientHeight : de.clientHeight));
-      const pct = Math.min(1, Math.max(0, top / max));
-      const vw = (scroller ? scroller.clientWidth : de.clientWidth) || 1;
-      const vh = (scroller ? scroller.clientHeight : de.clientHeight) || 1;
-
-      const bar = document.getElementById('prog');
-      if (bar) bar.style.width = (pct * 100).toFixed(2) + '%';
-
-      const amb = document.getElementById('amb');
-      if (amb) {
-        amb.style.opacity = '1';
-        amb.style.transform = 'translate(' + (vw * 0.55 - vw * 0.3 * pct).toFixed(0) + 'px,' + (vh * 0.1 + vh * 0.5 * pct).toFixed(0) + 'px)';
-      }
-
-      const amb2 = document.getElementById('amb2');
-      if (amb2) {
-        amb2.style.opacity = '1';
-        amb2.style.transform = 'translate(' + (-vw * 0.12 + vw * 0.42 * pct).toFixed(0) + 'px,' + (vh * 0.62 - vh * 0.45 * pct).toFixed(0) + 'px)';
-      }
-
-      const photo = document.getElementById('heroPhoto');
-      if (photo) photo.style.transform = 'translateY(' + Math.min(14, top * 0.03).toFixed(1) + 'px)';
-
-      const hdr = document.getElementById('hdr');
-      if (hdr) hdr.classList.toggle('sm', top > 40);
-
-      document.querySelectorAll('.tline').forEach(el => {
-        const r = el.getBoundingClientRect();
-        if (!r.height) return;
-        const p = Math.min(1, Math.max(0, (vh * 0.62 - r.top) / r.height));
-        el.style.setProperty('--fill', (p * 100).toFixed(1) + '%');
-      });
-      document.querySelectorAll('.tdot').forEach(el => {
-        el.classList.toggle('lit', el.getBoundingClientRect().top < vh * 0.62);
-      });
-    };
-
-    this._onScroll = () => {
-      if (this._raf) return;
-      this._raf = requestAnimationFrame(() => {
-        this._raf = 0;
-        this._syncNav();
-        this._syncMotion();
-        if (this._syncPreviews) this._syncPreviews();
-      });
-    };
-    this._scrollTargets = [window, document, scroller].filter(Boolean);
-    this._scrollTargets.forEach(t => t.addEventListener('scroll', this._onScroll, { passive: true }));
-
-    this._syncNav();
-    this._syncMotion();
-    if (this._syncPreviews) this._syncPreviews();
-    this._navTimers = [80, 200, 700, 1600].map(ms => setTimeout(this._syncNav, ms));
-    this._pvTimers = [300, 900, 2000, 3500].map(ms => setTimeout(() => this._syncPreviews && this._syncPreviews(), ms));
-    if (window.ResizeObserver) {
-      this._ro = new ResizeObserver(this._onScroll);
-      this._ro.observe(document.body);
-    }
-
-    // Unconditional net: content can never remain hidden.
-    this._failsafe = setTimeout(() => {
-      // A hidden/throttled tab freezes the clock at 0 — that is not a dead engine.
-      if (!document.hidden) {
-        const total = document.getAnimations ? document.getAnimations().length : 1;
-        const probe = document.querySelector('.rv.on');
-        if (!total && probe && getComputedStyle(probe).opacity === '0') de.classList.remove('canmotion');
-      }
-      this._revealAll();
-      this._syncNav();
-    }, 1500);
-
-    // --- Reveal: only hide content if the animation clock actually advances. ---
-    this._startReveal = () => {
-      if (this._started) return;
-      this._started = true;
-      de.classList.add('canmotion');
-      this._reveal = new IntersectionObserver((entries) => {
-        entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('on'); this._reveal.unobserve(en.target); } });
-      }, { root: scroller, rootMargin: '0px 0px -8% 0px', threshold: 0.04 });
-
-      this._attach = () => {
-        document.querySelectorAll('.rv:not(.on), .stg:not(.on)').forEach(el => this._reveal.observe(el));
-        this._syncNav();
-        if (this._syncPreviews) this._syncPreviews();
+    if (reduce.matches || !('IntersectionObserver' in window)) return;
+    document.documentElement.classList.add('canmotion');
+    const els = document.querySelectorAll('main .c, main .sh');
+    els.forEach((el) => {
+      el.classList.add('rv');
+      const sib = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.style.setProperty('--d', (Math.min(sib, 5) * 0.06) + 's');
+    });
+    const countUp = (el) => {
+      const node = el.firstChild;
+      if (!node || node.nodeType !== 3) return;
+      const target = parseFloat(node.nodeValue);
+      if (isNaN(target)) return;
+      const dec = (node.nodeValue.split('.')[1] || '').length;
+      const t0 = performance.now(), dur = 1200;
+      const step = (t) => {
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        node.nodeValue = (target * e).toFixed(dec);
+        if (k < 1) requestAnimationFrame(step); else node.nodeValue = target.toFixed(dec);
       };
-      this._attach();
-      this._t = setTimeout(this._attach, 600);
+      node.nodeValue = (0).toFixed(dec);
+      requestAnimationFrame(step);
     };
-
-    // Motion is assumed. If animations never paint, the failsafe above
-    // strips motion mode and reveals everything.
-    this._startReveal();
+    this._io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('in');
+        en.target.querySelectorAll('.num').forEach(countUp);
+        this._io.unobserve(en.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach((el) => this._io.observe(el));
   }
-
-  componentDidUpdate() { if (this._attach) this._attach(); }
 
   componentWillUnmount() {
-    document.removeEventListener('keydown', this._onKey);
-    if (this._onMove) document.removeEventListener('pointermove', this._onMove);
-    if (this._onLeave) document.removeEventListener('pointerout', this._onLeave);
-    if (this._onVis) document.removeEventListener('visibilitychange', this._onVis);
-    clearTimeout(this._t);
-    clearTimeout(this._failsafe);
-    if (this._navTimers) this._navTimers.forEach(clearTimeout);
-    if (this._pvTimers) this._pvTimers.forEach(clearTimeout);
+    window.removeEventListener('keydown', this._onKey);
+    if (this._raf) cancelAnimationFrame(this._raf);
     if (this._ro) this._ro.disconnect();
-    if (this._onScroll && this._scrollTargets) this._scrollTargets.forEach(t => t.removeEventListener('scroll', this._onScroll));
-    if (this._reveal) this._reveal.disconnect();
+    if (this._vio) this._vio.disconnect();
+    if (this._onMove) window.removeEventListener('pointermove', this._onMove);
+    if (this._onLeave) document.removeEventListener('mouseleave', this._onLeave);
+    if (this._io) this._io.disconnect();
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduce.removeEventListener && this._onMotion) reduce.removeEventListener('change', this._onMotion);
   }
 
+  openFn(id) { return () => this.setState({ open: id }); }
+
+  copyEmail = () => {
+    const email = 'uymonyrotanaksambath@gmail.com';
+    const done = () => { this.setState({ copied: true }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ copied: false }), 2000); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(email).then(done, () => { window.location.href = 'mailto:' + email; });
+    else window.location.href = 'mailto:' + email;
+  };
+
   renderVals() {
-    const byId = {};
-    this.media.forEach(m => { byId[m.id] = m; });
-
-    const allProjects = [
-      {
-        kicker: 'ECAM LaSalle · Thesis, Early 2026', title: 'Vision-Based Delta Robot Pick-and-Place System (ROS 2)',
-        desc: 'A vision-guided Delta parallel robot: forward/inverse kinematics, ROS 2 motor control over CAN bus, and camera-based object detection with a RealSense D455 on Jetson Orin Nano.',
-        tags: ['ROS 2', 'CAN Bus', 'RealSense D455', 'Jetson Orin Nano'],
-        imgId: 'proj-delta-gif', imgPlaceholder: 'Drop a Delta robot photo', imgSrc: 'assets/img/delta-robot.gif', imgFit: 'cover',
-        mediaLinks: [
-          { label: 'Read Thesis', open: this.openMedia('thesis') },
-          { label: 'Defense Slides', open: this.openMedia('slides') },
-        ],
-      },
-      {
-        kicker: 'UAVx Co., Ltd · Internship R&D, 2024', title: 'Multi-Layer PCB Design for Drones',
-        desc: 'Schematic and PCB layout for a drone flight-controller stack (STM32F405RGTx, BMI088, BMP388, nRF51x22, RFX2411N), covering signal/power integrity and thermal management.',
-        tags: ['PCB Design', 'KiCAD', 'STM32'],
-        imgId: 'proj-pcb', imgPlaceholder: 'Drop a PCB / drone photo', imgSrc: 'assets/img/drone-pcb.jpg', imgFit: 'contain',
-        mediaLinks: [
-          { label: 'Read Report', open: this.openMedia('report') },
-          { label: 'View Slides', open: this.openMedia('rnd_ppt') },
-        ],
-      },
-      {
-        kicker: 'Institute of Technology of Cambodia, DC Lab · Robocon Cambodia, 2023 (Cambodia-hosted)', title: 'Competition Robot — Robocon Cambodia',
-        desc: 'Coded control systems and built controller circuitry for a competition robot; placed 1st Runner-Up nationally and 9th internationally.',
-        tags: ['Robot Control', 'Circuit Design'],
-        imgId: 'proj-robocon', imgPlaceholder: 'Drop a Robocon photo', imgSrc: 'assets/img/robocon.jpg', imgFit: 'cover',
-        mediaLinks: [],
-      },
-    ];
-
-    const otherProjects = allProjects.slice(1).map(p => ({ ...p, hasMedia: p.mediaLinks.length > 0 }));
-
-    const selectedRaw = this.state.selectedMediaId ? byId[this.state.selectedMediaId] : null;
-
+    const open = this.state.open;
     return {
-      experiences: this.experiences,
-      education: this.education,
-      eduEcam: [this.education[0]],
-      eduItc: [this.education[1]],
-      featuredProject: allProjects[0],
-      otherProjects,
-      projPcb: [otherProjects[0]],
-      projRobocon: [otherProjects[1]],
-      media: this.media.map(m => ({
-        ...m,
-        notEmbeddable: !m.embeddable,
-        previewFile: m.embeddable ? m.file + '#page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH' : '',
-        actionLabel: m.embeddable ? 'View' : 'Download',
-        open: this.openMedia(m.id),
-      })),
-      hasSelectedMedia: !!selectedRaw,
-      selectedMedia: selectedRaw ? { ...selectedRaw, notEmbeddable: !selectedRaw.embeddable } : {},
-      closeMedia: this.closeMedia,
-      stopProp: this.stopProp,
+      openDelta: this.openFn('delta'),
+      openPcb: this.openFn('pcb'),
+      openRobocon: this.openFn('robocon'),
+      closeModal: () => this.setState({ open: null }),
+      openQuick: () => this.setState({ quick: true }),
+      closeQuick: () => this.setState({ quick: false }),
+      quickOpen: !!this.state.quick,
+      stopProp: (e) => e.stopPropagation(),
+      modalOpen: !!open,
+      m: open ? this.projects[open] : this.projects.delta,
+      copyEmail: this.copyEmail,
+      copyLabel: this.state.copied ? 'Copied ✓' : 'Copy email',
     };
   }
 }
-
 </script>
 </body>
 </html>
